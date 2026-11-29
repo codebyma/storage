@@ -443,7 +443,8 @@ function renderMonthly(){
   if(!ps.length){box.innerHTML='<small class="none">기록이 없습니다</small>';return}
   box.innerHTML=ps.map(st=>{
     const p=pStats(st),fee=db.fees[st];
-    const label=p.a.slice(5).replace('-','/')+' ~ '+p.b.slice(5).replace('-','/');
+    const mon=Number(p.a.slice(5,7))+'월';
+    const rng=p.a.replace(/-/g,'.')+' ~ '+(p.a.slice(0,4)===p.b.slice(0,4)?p.b.slice(5):p.b).replace(/-/g,'.');
     const unit=(fee&&p.use>0)?Math.round(fee/p.use).toLocaleString()+'원/㎥':'';
     const feeTxt=fee?Number(fee).toLocaleString()+'원':'<span class="none">요금 미입력</span>';
     const sub=p.use!=null?p.use+' ㎥ 사용':'기록 부족';
@@ -457,7 +458,7 @@ function renderMonthly(){
       <small style="color:var(--sub)">${p.base.slice(5)} ~ ${p.last.slice(5)} 기록 기준 · 기간 내 ${p.n}개</small>`
       :`<small class="none">계산할 기록이 부족해요 (기간 내 ${p.n}개)</small>`;
     return`<details class="mp" data-p="${st}"${openP.has(st)?' open':''}><summary>
-      <div class="ml"><b>${label}</b><small>${sub}</small></div>
+      <div class="ml"><b>${mon}<small class="pr">(${rng})</small></b><small>${sub}</small></div>
       <div class="mr"><b>${feeTxt}</b><small>${unit}</small></div></summary>
       <div class="body">${body}<div style="margin-top:10px"><button class="g s" onclick="selP('${st}')">이 기간 요금 입력/수정</button></div></div></details>`;
   }).join('');
