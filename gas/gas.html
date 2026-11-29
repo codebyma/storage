@@ -78,7 +78,7 @@ button.info{background:none;border:1.5px solid var(--sub);color:var(--sub);width
 .estbox .est{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .estbox .est span{font-size:13px;color:var(--sub)}
 .estbox .est b{font-size:18px}
-.estbox .estsub{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.5}
+.estsub{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -127,13 +127,13 @@ button.info{background:none;border:1.5px solid var(--sub);color:var(--sub);width
   <select id="period"></select>
   <div id="psum" style="margin-top:12px"></div>
   <div id="est"></div>
-  <label style="margin-top:12px">청구 요금 (원) — 직접 입력</label>
+  <label style="margin-top:12px">청구 요금 (원)</label>
   <input type="number" id="fee" inputmode="numeric" placeholder="예: 52300">
 </div>
 
-<details class="card cd"><summary><h2>월별 청구 내역</h2></summary><div id="monthly"></div></details>
-
 <details class="card cd" open><summary><h2>일별 기록</h2></summary><div id="list"></div></details>
+
+<details class="card cd"><summary><h2>월별 청구 내역</h2></summary><div id="monthly"></div></details>
 
 <details class="card cd"><summary><h2>GitHub 저장</h2></summary>
   <label>저장소 (아이디/저장소명)</label>
@@ -358,13 +358,12 @@ function renderEst(p,s){
   if(!p||p.use==null||num($('fee').value)){box.innerHTML='';return}
   const m=feeModel(s);
   if(!m){box.innerHTML='';return}
-  const r10=x=>Math.round(x/10)*10,won=x=>r10(x).toLocaleString()+'원';
-  let h=`<div class="estbox"><div class="est"><span>예상 금액</span><b>약 ${won(m.f(p.use))}</b></div>`;
+  const r10=x=>Math.round(x/10)*10,won=x=>r10(x).toLocaleString();
+  let h=`<label style="margin-top:12px">예상 금액 (원)</label><input type="text" readonly value="${won(m.f(p.use))}">`;
   if(p.last<p.b&&fmt(new Date())<=p.b&&p.days>0){
     const total=Math.round((new Date(p.b)-new Date(p.base))/864e5),proj=r2(p.use/p.days*total);
-    h+=`<div class="estsub">기간 말까지 일평균대로 쓰면 약 ${proj}㎥ · 약 ${won(m.f(proj))}</div>`;
+    h+=`<div class="estsub">기간 말까지 일평균대로 쓰면 약 ${proj}㎥ · 약 ${won(m.f(proj))}원</div>`;
   }
-  h+=`<div class="estsub">${m.type==='reg'?`최근 ${m.n}개 기간 요금 통계 기준 (기본요금 포함 추정)`:`최근 ${m.n}개 기간 평균 ${Math.round(m.r).toLocaleString()}원/㎥ 기준`}</div></div>`;
   box.innerHTML=h;
 }
 function setTip(t){$('tip').textContent=t}
