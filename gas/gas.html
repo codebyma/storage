@@ -74,6 +74,11 @@ button.info{background:none;border:1.5px solid var(--sub);color:var(--sub);width
 .seg{display:flex;gap:6px}
 .seg button{flex:1;min-width:0;height:44px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);padding:0 2px;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;border-radius:8px}
 .seg button.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.estbox{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-top:12px}
+.estbox .est{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.estbox .est span{font-size:13px;color:var(--sub)}
+.estbox .est b{font-size:18px}
+.estbox .estsub{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -121,6 +126,7 @@ button.info{background:none;border:1.5px solid var(--sub);color:var(--sub);width
   <h2 class="th">청구 기간 (18일 ~ 17일) <button type="button" class="info" id="infoBtn" aria-label="계산 기준 안내">!</button><div class="tip" id="tip"></div></h2>
   <select id="period"></select>
   <div id="psum" style="margin-top:12px"></div>
+  <div id="est"></div>
   <label style="margin-top:12px">청구 요금 (원) — 직접 입력</label>
   <input type="number" id="fee" inputmode="numeric" placeholder="예: 52300">
 </div>
@@ -212,6 +218,7 @@ function fillForm(){
   if(r&&r.temp!=null){$('temp').value=r.temp;$('range').value=r.min!=null?r.min+' / '+r.max:'';$('tAuto').textContent='';}
   else{$('temp').value='';loadTemp();}
   syncHeat();
+  updatePH();
 }
 function useT(){const v=$('heat').value;return !!v&&v!=='외출 모드'&&v!=='온수만 사용'}
 function paintSeg(){document.querySelectorAll('#heatSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===$('heat').value))}
@@ -314,11 +321,11 @@ function buildPeriods(){
 function renderPeriod(){
   const s=$('period').value;
   const sub='(기간 시작 전 마지막 기록부터 계산해요)';
-  if(!s){$('psum').innerHTML='<small>기록이 없습니다</small>';setTip('※기록이 없습니다\n'+sub);return}
+  if(!s){$('psum').innerHTML='<small>기록이 없습니다</small>';$('est').innerHTML='';setTip('※기록이 없습니다\n'+sub);return}
   const p=pCalc(s);
   $('fee').value=db.fees[s]??'';
   if(p.use==null){
-    $('psum').innerHTML='<small>계산할 기록이 부족합니다</small>';
+    $('psum').innerHTML='<small>계산할 기록이 부족합니다</small>';$('est').innerHTML='';
     setTip('※기록이 부족해요\n'+sub);
     $('fee').oninput=()=>{const v=num($('fee').value);if(v==null)delete db.fees[s];else db.fees[s]=v;persist()};
     return;
@@ -329,8 +336,36 @@ function renderPeriod(){
     <div><small>일평균</small><b>${p.days?r2(p.use/p.days):'-'} ㎥</b></div>
     <div><small>난방 기록일</small><b>${p.heat}일</b></div>
     <div id="unitBox"><small>1㎥당 요금</small><b id="unit">-</b></div></div>`;
-  calcUnit(p.use);
-  $('fee').oninput=()=>{const v=num($('fee').value);if(v==null)delete db.fees[s];else db.fees[s]=v;persist();calcUnit(p.use)};
+  calcUnit(p.use);renderEst(p,s);
+  $('fee').oninput=()=>{const v=num($('fee').value);if(v==null)delete db.fees[s];else db.fees[s]=v;persist();calcUnit(p.use);renderEst(p,s)};
+}
+function feeModel(excl){
+  const pts=Array.from($('period').options).map(o=>o.value).filter(st=>st!==excl)
+    .map(st=>({fee:db.fees[st],p:pCalc(st)})).filter(x=>x.fee>0&&x.p.use>0).slice(0,6);
+  if(!pts.length)return null;
+  const n=pts.length,xs=pts.map(x=>x.p.use),ys=pts.map(x=>x.fee);
+  const sx=xs.reduce((a,b)=>a+b,0),sy=ys.reduce((a,b)=>a+b,0);
+  if(n>=3){
+    const mx=sx/n,my=sy/n;let sxx=0,sxy=0;
+    for(let i=0;i<n;i++){sxx+=(xs[i]-mx)**2;sxy+=(xs[i]-mx)*(ys[i]-my)}
+    if(sxx>1){const b=sxy/sxx,a=my-b*mx;if(b>0&&a>=0)return{n,type:'reg',f:u=>a+b*u}}
+  }
+  const r=sy/sx;
+  return{n,type:'avg',r,f:u=>r*u};
+}
+function renderEst(p,s){
+  const box=$('est');
+  if(!p||p.use==null||num($('fee').value)){box.innerHTML='';return}
+  const m=feeModel(s);
+  if(!m){box.innerHTML='';return}
+  const r10=x=>Math.round(x/10)*10,won=x=>r10(x).toLocaleString()+'원';
+  let h=`<div class="estbox"><div class="est"><span>예상 금액</span><b>약 ${won(m.f(p.use))}</b></div>`;
+  if(p.last<p.b&&fmt(new Date())<=p.b&&p.days>0){
+    const total=Math.round((new Date(p.b)-new Date(p.base))/864e5),proj=r2(p.use/p.days*total);
+    h+=`<div class="estsub">기간 말까지 일평균대로 쓰면 약 ${proj}㎥ · 약 ${won(m.f(proj))}</div>`;
+  }
+  h+=`<div class="estsub">${m.type==='reg'?`최근 ${m.n}개 기간 요금 통계 기준 (기본요금 포함 추정)`:`최근 ${m.n}개 기간 평균 ${Math.round(m.r).toLocaleString()}원/㎥ 기준`}</div></div>`;
+  box.innerHTML=h;
 }
 function setTip(t){$('tip').textContent=t}
 $('infoBtn').onclick=e=>{e.stopPropagation();$('tip').classList.toggle('on')};
@@ -383,7 +418,11 @@ function renderList(){
 window.edit=k=>{$('date').value=k;fillForm();scrollTo({top:0,behavior:'smooth'})};
 window.del=k=>{if(confirm(k+' 기록을 삭제할까요?')){delete db.records[k];persist();render()}};
 
-function render(){buildPeriods();renderPeriod();renderList();renderMonthly()}
+function updatePH(){
+  const d=$('date').value,prev=sorted().filter(k=>k<d).pop();
+  $('reading').placeholder=prev?'이전 '+db.records[prev].reading:'예: 1234.56';
+}
+function render(){buildPeriods();renderPeriod();renderList();renderMonthly();updatePH()}
 /* ----- 월별 청구 아코디언 ----- */
 const openP=new Set();
 function pCalc(st){
