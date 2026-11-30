@@ -235,7 +235,7 @@ function syncHeat(){
   ['hStartH','hStartM','hEndH','hEndM'].forEach(id=>{$(id).disabled=off;$(id).style.opacity=off?.5:1});
   $('setT').style.opacity=off?.5:1;
 }
-document.querySelectorAll('#heatSeg button').forEach(b=>{b.onclick=()=>{$('heat').value=b.dataset.v;formDirty=true;syncHeat()}});
+document.querySelectorAll('#heatSeg button').forEach(b=>{b.onclick=()=>{$('heat').value=b.dataset.v;formDirty=true;syncHeat();if(useT()&&$('setT').value==='')$('setT').value=24}});
 function fmtH(h){const m=Math.round(h*60),hh=Math.floor(m/60),mm=m%60;return hh&&mm?`${hh}시간 ${mm}분`:hh?`${hh}시간`:`${mm}분`}
 function setHours(h){$('hours').dataset.v=h==null?'':h;$('hours').value=h==null?'':fmtH(h)}
 function getHours(){const v=$('hours').dataset.v;return v===undefined||v===''?null:Number(v)}
