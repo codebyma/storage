@@ -1179,8 +1179,8 @@
       },
       {
        "kg": "30",
-       "reps": "12",
-       "done": false
+       "reps": "10",
+       "done": true
       }
      ]
     },
