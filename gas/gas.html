@@ -115,7 +115,10 @@ button.info{background:none;border:1.5px solid var(--sub);color:var(--sub);width
     <button type="button" data-v="예약 운전">예약 운전</button>
   </div>
   <div class="row">
+    <div><label>현재 실내온도 (℃)</label><input type="number" id="roomT" step="0.5" inputmode="decimal"></div>
     <div><label>설정온도 (℃)</label><input type="number" id="setT" step="0.5" inputmode="decimal"></div>
+  </div>
+  <div class="row">
     <div id="hoursBox"><label>총 난방시간</label><input id="hours" readonly placeholder="자동 계산"></div>
   </div>
   <div class="row" id="rowTime">
@@ -213,6 +216,7 @@ function fillForm(){
   $('reading').value=r?r.reading:'';
   $('heat').value=r?r.heat||'':'';
   $('setT').value=r&&r.setT!=null?r.setT:'';
+  $('roomT').value=r&&r.roomT!=null?r.roomT:'';
   setHours(r&&r.hours!=null?r.hours:null);
   $('hStart').value=r&&r.hStart?r.hStart:'';
   $('hEnd').value=r&&r.hEnd?r.hEnd:'';
@@ -230,14 +234,14 @@ function syncHeat(){
   paintSeg();
   const v=$('heat').value,off=!useT(),sched=v==='예약 운전';
   if(off||sched){setHours(null);$('hStart').value='';$('hEnd').value='';hiddenToSel('hStart');hiddenToSel('hEnd')}
-  if(off){$('setT').value=''}
+  if(off){$('setT').value='';$('roomT').value=''}
   if(off||!sched){$('intvSel').value='';$('runSel').value=''}
   $('rowTime').style.display=sched?'none':'';
   $('hoursBox').style.display=sched?'none':'';
   $('rowSched').style.display=sched?'':'none';
-  $('setT').disabled=off;
+  $('setT').disabled=$('roomT').disabled=off;
   ['hStartH','hStartM','hEndH','hEndM'].forEach(id=>{$(id).disabled=off;$(id).style.opacity=off?.5:1});
-  $('setT').style.opacity=off?.5:1;
+  $('setT').style.opacity=$('roomT').style.opacity=off?.5:1;
 }
 document.querySelectorAll('#heatSeg button').forEach(b=>{b.onclick=()=>{$('heat').value=b.dataset.v;formDirty=true;syncHeat();if(useT()&&$('setT').value==='')$('setT').value=24}});
 function fmtH(h){const m=Math.round(h*60),hh=Math.floor(m/60),mm=m%60;return hh&&mm?`${hh}시간 ${mm}분`:hh?`${hh}시간`:`${mm}분`}
@@ -286,13 +290,13 @@ function hiddenToSel(p){
   });
 });
 $('date').onchange=fillForm;
-['reading','temp','heat','setT','memo','intvSel','runSel'].forEach(id=>{$(id).addEventListener('input',()=>{formDirty=true});$(id).addEventListener('change',()=>{formDirty=true})});
+['reading','temp','heat','setT','roomT','memo','intvSel','runSel'].forEach(id=>{$(id).addEventListener('input',()=>{formDirty=true});$(id).addEventListener('change',()=>{formDirty=true})});
 $('fetchT').onclick=loadTemp;
 $('save').onclick=()=>{
   const date=$('date').value,reading=num($('reading').value);
   if(!date||reading==null){$('msg').textContent='날짜와 수치를 입력하세요';return}
   const [mn,mx]=$('range').value.split('/').map(s=>num(s.trim()));
-  db.records[date]={reading,temp:num($('temp').value),min:mn??null,max:mx??null,heat:$('heat').value,setT:useT()?num($('setT').value):null,hours:useT()?getHours():null,hStart:useT()&&$('hStart').value||null,intervalMin:$('heat').value==='예약 운전'?num($('intvSel').value):null,runMin:$('heat').value==='예약 운전'?num($('runSel').value):null,hEnd:useT()&&$('hEnd').value||null,memo:$('memo').value.trim()};
+  db.records[date]={reading,temp:num($('temp').value),min:mn??null,max:mx??null,heat:$('heat').value,setT:useT()?num($('setT').value):null,roomT:useT()?num($('roomT').value):null,hours:useT()?getHours():null,hStart:useT()&&$('hStart').value||null,intervalMin:$('heat').value==='예약 운전'?num($('intvSel').value):null,runMin:$('heat').value==='예약 운전'?num($('runSel').value):null,hEnd:useT()&&$('hEnd').value||null,memo:$('memo').value.trim()};
   persist();formDirty=false;$('msg').textContent='저장됨 ✓';render();
 };
 
@@ -395,7 +399,7 @@ function itemHtml(k,ks){
     diff=`<b class="${d>0?'up':'down'}">${d>0?'+':''}${d} ㎥</b>`;
     if(gap>1)gapTxt=`<span class="tag">${gap}일간</span>`;
   }
-  const tags=gapTxt+(r.heat?`<span class="tag">${r.heat}</span>`:'')+(r.setT!=null?`<span class="tag">${r.setT}℃ 설정</span>`:'')+(r.intervalMin&&r.runMin?`<span class="tag">${fmtH(r.intervalMin/60)}마다 ${fmtH(r.runMin/60)}</span>`:'')+(r.hours!=null?`<span class="tag">${r.hStart&&r.hEnd?r.hStart+'~'+r.hEnd+' · ':''}${fmtH(r.hours)}</span>`:'');
+  const tags=gapTxt+(r.heat?`<span class="tag">${r.heat}</span>`:'')+(r.roomT!=null&&r.setT!=null?`<span class="tag">${r.roomT}→${r.setT}℃</span>`:r.setT!=null?`<span class="tag">${r.setT}℃ 설정</span>`:r.roomT!=null?`<span class="tag">실내 ${r.roomT}℃</span>`:'')+(r.intervalMin&&r.runMin?`<span class="tag">${fmtH(r.intervalMin/60)}마다 ${fmtH(r.runMin/60)}</span>`:'')+(r.hours!=null?`<span class="tag">${r.hStart&&r.hEnd?r.hStart+'~'+r.hEnd+' · ':''}${fmtH(r.hours)}</span>`:'');
   const info=[(r.temp!=null?r.temp+'℃'+(r.min!=null?` (${r.min}/${r.max})`:''):''),r.memo?r.memo.replace(/</g,'&lt;'):''].filter(Boolean).join(' · ');
   return`<div class="item"><div class="l1"><span class="d">${k.slice(5)}<small>(${'일월화수목금토'[new Date(k+'T00:00:00').getDay()]})</small></span><span class="v">${r.reading} ㎥</span><span class="df">${diff}</span><span class="bt"><button class="lk" onclick="edit('${k}')">수정</button><button class="lk" onclick="del('${k}')">삭제</button></span></div>
   ${(tags||info)?`<div class="l2">${tags}${info}</div>`:''}</div>`;
