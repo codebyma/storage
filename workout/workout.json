@@ -1110,8 +1110,8 @@
       },
       {
        "kg": "35",
-       "reps": "11",
-       "done": false
+       "reps": "10",
+       "done": true
       }
      ]
     },
