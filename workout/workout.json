@@ -1337,6 +1337,28 @@
        "done": false
       }
      ]
+    },
+    {
+     "name": "어시스트 딥스 머신",
+     "cat": "가슴",
+     "rest": 60,
+     "sets": [
+      {
+       "kg": "",
+       "reps": "",
+       "done": false
+      },
+      {
+       "kg": "",
+       "reps": "",
+       "done": false
+      },
+      {
+       "kg": "",
+       "reps": "",
+       "done": false
+      }
+     ]
     }
    ],
    "start": 1796120536782
