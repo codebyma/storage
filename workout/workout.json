@@ -1123,7 +1123,7 @@
       {
        "kg": "35",
        "reps": "12",
-       "done": false
+       "done": true
       },
       {
        "kg": "35",
@@ -1336,7 +1336,7 @@
      ]
     }
    ],
-   "start": null
+   "start": 1796120536782
   }
  },
  "routines": [
