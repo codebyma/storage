@@ -1554,13 +1554,13 @@
       "date": "2026-12-02",
       "totals": {
         "me": 28538860,
-        "ALL": 106365480,
-        "wife": 77826620
+        "wife": 77826620,
+        "ALL": 106365480
       },
       "costs": {
-        "me": 22843523.0,
-        "ALL": 78443089.0,
-        "wife": 55599566.0
+        "me": 22843523,
+        "wife": 55599566,
+        "ALL": 78443089
       }
     }
   ],
@@ -2056,6 +2056,27 @@
           "accountId": "acc_1q4nsbn",
           "quantity": 10,
           "amount": 920
+        }
+      ]
+    },
+    {
+      "id": "divrec_r2frde9",
+      "key": "305080",
+      "name": "Ⓣ 미국채10년선물",
+      "ticker": "305080",
+      "month": "2026-11",
+      "date": "2026-11-27",
+      "perShare": 131,
+      "accounts": [
+        {
+          "accountId": "acc_aioddia",
+          "quantity": 80,
+          "amount": 10480
+        },
+        {
+          "accountId": "acc_1ynxc3d",
+          "quantity": 86,
+          "amount": 11266
         }
       ]
     }
