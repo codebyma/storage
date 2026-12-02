@@ -1285,9 +1285,9 @@
         "wife": 79263930
       },
       "costs": {
-        "me": 22843523.0,
-        "ALL": 78443089.0,
-        "wife": 55599566.0
+        "me": 22843523,
+        "ALL": 78443089,
+        "wife": 55599566
       }
     },
     {
@@ -1324,9 +1324,9 @@
         "wife": 82424575
       },
       "costs": {
-        "me": 22843523.0,
-        "ALL": 78443089.0,
-        "wife": 55599566.0
+        "me": 22843523,
+        "ALL": 78443089,
+        "wife": 55599566
       }
     },
     {
@@ -1363,9 +1363,9 @@
         "wife": 82777595
       },
       "costs": {
-        "me": 22843523.0,
-        "ALL": 78443089.0,
-        "wife": 55599566.0
+        "me": 22843523,
+        "ALL": 78443089,
+        "wife": 55599566
       }
     },
     {
@@ -1441,9 +1441,9 @@
         "wife": 76555890
       },
       "costs": {
-        "me": 22843523.0,
-        "ALL": 78443089.0,
-        "wife": 55599566.0
+        "me": 22843523,
+        "ALL": 78443089,
+        "wife": 55599566
       }
     },
     {
@@ -1519,9 +1519,9 @@
         "wife": 77790385
       },
       "costs": {
-        "me": 22843523.0,
-        "ALL": 78443089.0,
-        "wife": 55599566.0
+        "me": 22843523,
+        "ALL": 78443089,
+        "wife": 55599566
       }
     },
     {
@@ -1539,6 +1539,19 @@
     },
     {
       "date": "2026-12-01",
+      "totals": {
+        "me": 28538860,
+        "wife": 77826620,
+        "ALL": 106365480
+      },
+      "costs": {
+        "me": 22843523,
+        "wife": 55599566,
+        "ALL": 78443089
+      }
+    },
+    {
+      "date": "2026-12-02",
       "totals": {
         "me": 28538860,
         "wife": 77826620,
@@ -1948,6 +1961,101 @@
           "accountId": "acc_o4bjqgm",
           "quantity": 83,
           "amount": 3403
+        }
+      ]
+    },
+    {
+      "id": "divrec_62f8aqc",
+      "key": "458730",
+      "name": "Ⓣ 미국배당다우존스",
+      "ticker": "458730",
+      "month": "2026-11",
+      "date": "2026-11-27",
+      "perShare": 30,
+      "accounts": [
+        {
+          "accountId": "acc_aioddia",
+          "quantity": 26,
+          "amount": 780
+        },
+        {
+          "accountId": "acc_brrccwl",
+          "quantity": 335,
+          "amount": 10050
+        },
+        {
+          "accountId": "acc_1q4nsbn",
+          "quantity": 194,
+          "amount": 5820
+        }
+      ]
+    },
+    {
+      "id": "divrec_ir7tmjz",
+      "key": "329650",
+      "name": "Ⓚ TRF3070",
+      "ticker": "329650",
+      "month": "2026-11",
+      "date": "2026-11-12",
+      "perShare": 30,
+      "accounts": [
+        {
+          "accountId": "acc_5ma36fu",
+          "quantity": 395,
+          "amount": 11850
+        }
+      ]
+    },
+    {
+      "id": "divrec_ftk8z4v",
+      "key": "466940",
+      "name": "Ⓣ 은행고배당플러스TOP10",
+      "ticker": "466940",
+      "month": "2026-11",
+      "date": "2026-11-27",
+      "perShare": 104,
+      "accounts": [
+        {
+          "accountId": "acc_1q4nsbn",
+          "quantity": 23,
+          "amount": 2392
+        }
+      ]
+    },
+    {
+      "id": "divrec_kt2pqn4",
+      "key": "182480",
+      "name": "Ⓣ 미국MSCI리츠(합성H)",
+      "ticker": "182480",
+      "month": "2026-11",
+      "date": "2026-11-27",
+      "perShare": 20,
+      "accounts": [
+        {
+          "accountId": "acc_aioddia",
+          "quantity": 35,
+          "amount": 700
+        },
+        {
+          "accountId": "acc_o4bjqgm",
+          "quantity": 83,
+          "amount": 1660
+        }
+      ]
+    },
+    {
+      "id": "divrec_ry5xvjd",
+      "key": "441640",
+      "name": "Ⓚ 미국배당커버드콜액티브",
+      "ticker": "441640",
+      "month": "2026-11",
+      "date": "2026-11-12",
+      "perShare": 92,
+      "accounts": [
+        {
+          "accountId": "acc_1q4nsbn",
+          "quantity": 10,
+          "amount": 920
         }
       ]
     }
