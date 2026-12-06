@@ -205,6 +205,21 @@
    "runMin": null,
    "hEnd": null,
    "memo": ""
+  },
+  "2026-12-06": {
+   "reading": 3438.5,
+   "temp": 10,
+   "min": 9.3,
+   "max": 10.9,
+   "heat": "",
+   "setT": null,
+   "roomT": null,
+   "hours": null,
+   "hStart": null,
+   "intervalMin": null,
+   "runMin": null,
+   "hEnd": null,
+   "memo": "식세기"
   }
  },
  "fees": {
