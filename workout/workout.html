@@ -125,7 +125,7 @@ setInterval(()=>{if(!rEnd){const w=$("#wt"),d=day();if(w&&d.start)w.textContent=
 // 운동 추가 시트
 let sh={tab:0,cat:"전체",q:"",sel:[]};
 function sheet(){
- let h=`<div class="sheet"><div class="tabs">${["직접 추가","내 루틴","불러오기"].map((t,i)=>`<button class="${sh.tab==i?"on":""}" data-a="tab" data-i="${i}">${t}</button>`).join("")}</div>`;
+ let h=`<div class="sheet"><div class="tabs">${[["직접 추가",0],["불러오기",2],["내 루틴",1]].map(([t,i])=>`<button class="${sh.tab==i?"on":""}" data-a="tab" data-i="${i}">${t}</button>`).join("")}</div>`;
  if(sh.tab==0){
   const cats=["전체","★ 즐겨찾기",...CATS];let list=sh.cat=="전체"?CATS.flatMap(c=>DB[c]):sh.cat=="★ 즐겨찾기"?favList():DB[sh.cat];
   Object.keys(S.custom).forEach(n=>{if(sh.cat=="전체"||sh.cat==S.custom[n])list.push(n)});
