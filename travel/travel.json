@@ -6632,6 +6632,22 @@
       "rate": 1,
       "items": [
         {
+          "id": 12,
+          "day": -2,
+          "type": "restaurant",
+          "title": "임금님 쌀밥집",
+          "time": "",
+          "map": "https://www.google.com/maps/search/?api=1&query=%EC%9D%B4%EC%B2%9C%20%EC%8C%80%EB%B0%A5%20%EB%A7%9B%EC%A7%91%20%EC%9E%84%EA%B8%88%EB%8B%98%EC%8C%80%EB%B0%A5%EC%A7%91%20%ED%99%94%EB%8B%B4%EC%88%B2%2C%20%EC%98%88%EC%8A%A4%ED%8C%8C%ED%81%AC&query_place_id=ChIJ24a1mhVWYzURrjDjmHlrZ2U",
+          "memo": "",
+          "ln": "",
+          "la": "",
+          "label": "식당",
+          "lat": 37.306297799999996,
+          "lng": 127.40348809999999,
+          "addr": "대한민국 경기도 이천시 신둔면 경충대로 3134 KR",
+          "pid": "ChIJ24a1mhVWYzURrjDjmHlrZ2U"
+        },
+        {
           "id": 10,
           "day": 0,
           "type": "hotel",
@@ -6661,7 +6677,7 @@
           "iid": 10
         }
       ],
-      "nid": 12,
+      "nid": 13,
       "ctr": {
         "lat": 37.1568623,
         "lng": 127.4569554
