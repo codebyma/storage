@@ -1472,7 +1472,7 @@
     <div class="json-error" id="jsonError">JSON 형식이 올바르지 않습니다. 콤마, 괄호를 확인해주세요.</div>
     <div class="json-actions">
       <button class="btn-ghost" onclick="exportJsonFile()">내보내기</button>
-      <button class="btn-ghost" onclick="triggerImportFile()">가져오기</button>
+      <button class="btn-ghost" onclick="importFromGithub()">가져오기</button>
       <button class="btn-ghost" onclick="applyJson()">저장</button>
       <button class="btn-ghost" onclick="copyJson()">복사</button>
     </div>
@@ -5427,6 +5427,31 @@ function exportJsonFile(){
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
   showToast('stock.json 파일을 내보냈어요');
+}
+
+// GitHub의 stock.json을 읽어와 현재 데이터를 통째로 교체
+async function importFromGithub(){
+  const { repo, path, token } = loadGithubSettings();
+  if(!repo || !path){
+    showToast('먼저 "저장 설정"에서 저장소와 경로를 입력해주세요');
+    const f = document.getElementById('githubSettingsForm'); if(f) f.classList.add('open');
+    return;
+  }
+  if(!confirm('GitHub의 stock.json으로 현재 데이터를 모두 바꿀까요?\n(GitHub에 저장하지 않은 변경은 사라져요)')) return;
+  showToast('GitHub에서 불러오는 중...');
+  try{
+    const headers = { 'Accept': 'application/vnd.github.raw+json' };
+    if(token) headers['Authorization'] = `token ${token}`;
+    const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?t=${Date.now()}`, { headers, cache: 'no-store' });
+    if(!res.ok) throw new Error(res.status === 404 ? '파일을 찾을 수 없어요 (저장소/경로 확인)' : `불러오기 실패 (${res.status})`);
+    let parsed;
+    try{ parsed = JSON.parse(await res.text()); }
+    catch(err){ throw new Error('GitHub 파일이 올바른 JSON이 아니에요'); }
+    const ok = await applyParsedData(parsed, 'GitHub의 stock.json을 불러왔어요');
+    if(ok) refreshJsonView();
+  }catch(e){
+    showToast(e.message || 'GitHub에서 불러오지 못했어요');
+  }
 }
 
 function triggerImportFile(){
