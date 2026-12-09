@@ -1,10 +1,18 @@
-owners: [
-  { id:'me', name:'나' },
-  { id:'wife', name:'와이프' }
-],
-accounts: [],
-stockCatalog: [],
-stocks: [],
-targets: {},
-snapshots: [],
-dividends: []
+{
+  "owners": [
+    {
+      "id": "me",
+      "name": "빠빵"
+    },
+    {
+      "id": "wife",
+      "name": "앙빵"
+    }
+  ],
+  "accounts": [],
+  "stockCatalog": [],
+  "stocks": [],
+  "targets": {},
+  "snapshots": [],
+  "dividends": []
+}
