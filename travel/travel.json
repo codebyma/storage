@@ -6696,6 +6696,22 @@
           "pid": "ChIJ6TWQIROvZDURwMH5bdm2J_E"
         },
         {
+          "id": 16,
+          "day": -2,
+          "type": "restaurant",
+          "title": "싱싱종합어시장",
+          "time": "",
+          "map": "https://www.google.com/maps/search/?api=1&query=%EC%8B%B1%EC%8B%B1%EC%A2%85%ED%95%A9%EC%96%B4%EC%8B%9C%EC%9E%A5&query_place_id=ChIJOW1OwdZXYzURV9Qi-eQvQR0",
+          "memo": "",
+          "ln": "",
+          "la": "",
+          "label": "식당",
+          "lat": 37.2800505,
+          "lng": 127.44651659999998,
+          "addr": "대한민국 경기도 이천시 창전동 165-1",
+          "pid": "ChIJOW1OwdZXYzURV9Qi-eQvQR0"
+        },
+        {
           "id": 10,
           "day": 0,
           "type": "hotel",
@@ -6725,7 +6741,7 @@
           "iid": 10
         }
       ],
-      "nid": 16,
+      "nid": 17,
       "ctr": {
         "lat": 37.1568623,
         "lng": 127.4569554
