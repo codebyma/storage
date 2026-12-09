@@ -6664,6 +6664,22 @@
           "pid": "ChIJQYG2jTxWYzURL7UirwzCkV4"
         },
         {
+          "id": 14,
+          "day": -2,
+          "type": "cafe",
+          "title": "쌀 베이커리카페 흥만소",
+          "time": "",
+          "map": "https://www.google.com/maps/search/?api=1&query=%ED%9D%A5%EB%A7%8C%EC%86%8C&query_place_id=ChIJSwOmIu1XYzURf-L8X2J9LLk",
+          "memo": "",
+          "ln": "",
+          "la": "",
+          "label": "카페",
+          "lat": 37.2853553,
+          "lng": 127.43773540000001,
+          "addr": "대한민국 경기도 이천시 향교로 3",
+          "pid": "ChIJSwOmIu1XYzURf-L8X2J9LLk"
+        },
+        {
           "id": 10,
           "day": 0,
           "type": "hotel",
@@ -6693,7 +6709,7 @@
           "iid": 10
         }
       ],
-      "nid": 14,
+      "nid": 15,
       "ctr": {
         "lat": 37.1568623,
         "lng": 127.4569554
