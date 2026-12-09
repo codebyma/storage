@@ -6648,8 +6648,20 @@
           "pid": "ChIJm4NHTQCvZDURUF0VxPY9gEE"
         }
       ],
-      "exp": [],
-      "nid": 11,
+      "exp": [
+        {
+          "id": 11,
+          "day": 0,
+          "cat": "숙소",
+          "title": "이천 무브먼트",
+          "memo": "",
+          "cny": 250000,
+          "cu": "KRW",
+          "rt": 1,
+          "iid": 10
+        }
+      ],
+      "nid": 12,
       "ctr": {
         "lat": 37.1568623,
         "lng": 127.4569554
