@@ -3073,12 +3073,12 @@ function buildTargetSheetContent(key, sid){
       </div>
       <div class="stat-row">
         <div class="stock-stat"><span class="stock-stat-label">투자원금</span><span class="stock-stat-value num">${fmtWon(item.cost)}</span></div>
+        <div class="stock-stat"><span class="stock-stat-label">배당포함</span><span class="stock-stat-value num ${plClass(keyPL+divTotal)}">${fmtPL(keyPL+divTotal)}${item.cost ? ' ('+fmtPercent((keyPL+divTotal)/item.cost*100)+')' : ''}</span></div>
+      </div>
+      <div class="stat-row">
+        <div class="stock-stat"><span class="stock-stat-label">누적배당</span><span class="stock-stat-value num text-gold">${fmtWon(divTotal)}</span></div>
         <div class="stock-stat"><span class="stock-stat-label">보유수량</span><span class="stock-stat-value num">${item.quantity.toLocaleString('ko-KR')}주</span></div>
       </div>
-      ${divTotal>0 ? `<div class="stat-row">
-        <div class="stock-stat"><span class="stock-stat-label">누적 배당</span><span class="stock-stat-value num text-gold">${fmtWon(divTotal)}</span></div>
-        <div class="stock-stat"><span class="stock-stat-label">배당 포함</span><span class="stock-stat-value num ${plClass(keyPL+divTotal)}">${fmtPL(keyPL+divTotal)}${item.cost ? ' ('+fmtPercent((keyPL+divTotal)/item.cost*100)+')' : ''}</span></div>
-      </div>` : ''}
     </div>
     <div class="panel-title sub-title">보유현황</div>
     ${holdingsListHtmlForKey(key)}
@@ -4201,7 +4201,7 @@ function openAccountSheet(accId){
         <div class="acc-stock-right">
           <div class="num">${fmtWon(stockTotal(st))}</div>
           <div class="num acc-stock-pl ${plClass(pl)}">${fmtPL(pl)}${plPct!==null ? ' ('+fmtPercent(plPct)+')' : ''}</div>
-          ${divAll>0 ? `<div class="acc-stock-tr">배당 포함 <span class="num ${plClass(tr)}">${fmtPL(tr)}${trPct!==null ? ' ('+fmtPercent(trPct)+')' : ''}</span></div>` : ''}
+          ${divAll>0 ? `<div class="acc-stock-tr">배당포함 <span class="num ${plClass(tr)}">${fmtPL(tr)}${trPct!==null ? ' ('+fmtPercent(trPct)+')' : ''}</span></div>` : ''}
         </div>
         ${CHEVRON_SVG}
       </div>
@@ -4215,8 +4215,8 @@ function openAccountSheet(accId){
   const trSumHtml = stocks.length ? `
     <div class="acc-tr-sum">
       <div class="r"><span>평가손익</span><span class="num ${plClass(sumPL)}">${fmtPL(sumPL)}${sumCost ? ' ('+fmtPercent(sumPL/sumCost*100)+')' : ''}</span></div>
-      <div class="r"><span>누적 배당</span><span class="num">${fmtPL(sumDiv)}</span></div>
-      <div class="r total"><span>배당 포함 손익</span><span class="num ${plClass(sumTR)}">${fmtPL(sumTR)}${sumTRPct!==null ? ' ('+fmtPercent(sumTRPct)+')' : ''}</span></div>
+      <div class="r"><span>누적배당</span><span class="num">${fmtPL(sumDiv)}</span></div>
+      <div class="r total"><span>배당포함손익</span><span class="num ${plClass(sumTR)}">${fmtPL(sumTR)}${sumTRPct!==null ? ' ('+fmtPercent(sumTRPct)+')' : ''}</span></div>
     </div>` : '';
   openSheet(title, `
     ${trSumHtml}
@@ -4346,15 +4346,15 @@ function buildStockDetailHtml(stock){
       </div>
       <div class="stat-row">
         <div class="stock-stat"><span class="stock-stat-label">투자원금</span><span class="stock-stat-value num">${fmtWon(cost)}</span></div>
-        <div class="stock-stat"><span class="stock-stat-label">보유수량</span><span class="stock-stat-value num">${(stock.quantity||0).toLocaleString('ko-KR')}주</span></div>
+        <div class="stock-stat"><span class="stock-stat-label">배당포함</span><span class="stock-stat-value num ${plClass(trS)}">${fmtPL(trS)}${trSPct!==null ? ' ('+fmtPercent(trSPct)+')' : ''}</span></div>
       </div>
-      ${divAllS>0 ? `<div class="stat-row">
-        <div class="stock-stat"><span class="stock-stat-label">누적 배당</span><span class="stock-stat-value num text-gold">${fmtWon(divAllS)}</span></div>
-        <div class="stock-stat"><span class="stock-stat-label">배당 포함</span><span class="stock-stat-value num ${plClass(trS)}">${fmtPL(trS)}${trSPct!==null ? ' ('+fmtPercent(trSPct)+')' : ''}</span></div>
-      </div>` : ''}
       <div class="stat-row">
         <div class="stock-stat"><span class="stock-stat-label">평균단가</span><span class="stock-stat-value num"><span class="won-sign">₩</span>${avgPrice.toLocaleString('ko-KR')}</span></div>
         <div class="stock-stat"><span class="stock-stat-label">현재가</span><span class="stock-stat-value num price-highlight"><span class="won-sign">₩</span>${price.toLocaleString('ko-KR')}</span></div>
+      </div>
+      <div class="stat-row">
+        <div class="stock-stat"><span class="stock-stat-label">누적배당</span><span class="stock-stat-value num text-gold">${fmtWon(divAllS)}</span></div>
+        <div class="stock-stat"><span class="stock-stat-label">보유수량</span><span class="stock-stat-value num">${(stock.quantity||0).toLocaleString('ko-KR')}주</span></div>
       </div>
       <div class="stat-row">
         <div class="stock-stat"><span class="stock-stat-label">배당월</span><span class="stock-stat-value">${divMonthsStr}</span></div>
