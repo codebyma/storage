@@ -1070,6 +1070,9 @@
   .action-btn-prominent.full-width{width:100%;}
   .text-link-btn.danger{color:var(--red);}
   .stock-stat-value.text-gold{color:var(--gold);}
+  .rz-head,.rz-link{cursor:pointer;}
+  .rz-chev{display:inline-block;margin-left:6px;color:var(--text2);transition:transform .15s;}
+  .rz-chev.open{transform:rotate(90deg);}
   .metric.full-row{grid-column:1 / -1;}
   .metric.full-row .value-sub{color:var(--text2);margin-top:6px;}
   .value-sub{font-size:var(--fs-caption);font-weight:400;margin-top:2px;}
@@ -2153,7 +2156,7 @@ function renderSummary(){
       <div class="label">올해 누적 배당</div>
       <div class="value text-gold num">${fmtWon(yearDiv)}</div>
     </div>
-    <div class="metric full-row">
+    <div class="metric full-row rz-link" onclick="openRealizedSheet()">
       <div class="label">총수익 (평가손익 + 실현손익 + 누적배당)</div>
       <div class="value ${plClass(grand)} num">${fmtPL(grand)}</div>
       <div class="value-sub">평가 ${fmtPL(pl)} · 실현 ${fmtPL(realized)} · 배당 ${fmtPL(allDiv)}</div>
@@ -3911,6 +3914,8 @@ function keyRealizedPL(key){ return realizedSum((DATA.stocks||[]).filter(st=>sto
 function ownerRealizedPL(ownerId){ return realizedSum(stocksForOwner(ownerId)); }
 
 let realizedYear = 'ALL';
+let realizedAcc = null;            // null이면 전체, 계좌 id면 그 계좌만
+let realizedOpenKeys = new Set();  // 펼쳐 놓은 종목
 function realizedTrades(ownerId){
   return realizedTradesForStocks(stocksForOwner(ownerId));
 }
@@ -3940,7 +3945,7 @@ function realizedTradesForStocks(stockList){
   return out;
 }
 function realizedSheetBodyHtml(){
-  const all = realizedTrades(currentOwner);
+  const all = realizedTrades(currentOwner).filter(t=> !realizedAcc || t.accountId===realizedAcc);
   const years = Array.from(new Set(all.map(t=>(t.date||'').slice(0,4)).filter(Boolean))).sort().reverse();
   if(realizedYear!=='ALL' && !years.includes(realizedYear)) realizedYear = 'ALL';
   const trades = all.filter(t=> realizedYear==='ALL' || (t.date||'').startsWith(realizedYear));
@@ -3959,11 +3964,11 @@ function realizedSheetBodyHtml(){
   const plPct = cost>0 ? pl/cost*100 : null;
   const divTotal = recordsForOwner(currentOwner)
     .filter(r=> realizedYear==='ALL' || (r.month||'').startsWith(realizedYear))
-    .reduce((a,r)=>a+(r.total||0),0);
+    .reduce((a,r)=>a+(realizedAcc ? r.accounts.filter(x=>x.accountId===realizedAcc).reduce((b,x)=>b+x.amount,0) : (r.total||0)),0);
   const earned = pl + divTotal;
 
   const byKey = {};
-  trades.forEach(t=>{ (byKey[t.key] = byKey[t.key] || { name:t.name, list:[] }).list.push(t); });
+  trades.forEach(t=>{ (byKey[t.key] = byKey[t.key] || { key:t.key, name:t.name, list:[] }).list.push(t); });
   const groups = Object.values(byKey).map(g=>{
     g.pl = g.list.reduce((a,t)=>a+t.pl,0);
     g.cost = g.list.reduce((a,t)=>a+t.cost,0);
@@ -3976,16 +3981,17 @@ function realizedSheetBodyHtml(){
 
   const rows = groups.map(g=>{
     const gp = g.cost>0 ? g.pl/g.cost*100 : null;
-    const lines = g.list.map(t=>`
+    const open = realizedOpenKeys.has(g.key);
+    const lines = !open ? '' : g.list.map(t=>`
       <div class="bs-line">
         <span class="text-dim">${fmtDateDot(t.date)} · ${accName(t.accountId)} · ${t.qty.toLocaleString('ko-KR')}주 × ${fmtWon(t.price||0)}${t.incomplete?' · 매수기록 부족':''}</span>
         <span class="num ${plClass(t.pl)}">${fmtPL(t.pl)}</span>
       </div>`).join('');
     return `
       <div class="sim-row">
-        <div class="sim-row-head">
-          <span class="sim-row-name">${escapeHtml(g.name)}</span>
-          <span class="num ${plClass(g.pl)}">${fmtPL(g.pl)}${gp===null?'':` (${fmtPercent(gp)})`}</span>
+        <div class="sim-row-head rz-head" onclick="toggleRealizedGroup('${g.key.replace(/'/g,"\\'")}')">
+          <span class="sim-row-name">${escapeHtml(g.name)} <span class="text-dim">${g.list.length}건</span></span>
+          <span class="num ${plClass(g.pl)}">${fmtPL(g.pl)}${gp===null?'':` (${fmtPercent(gp)})`}<span class="rz-chev${open?' open':''}">›</span></span>
         </div>
         ${lines}
       </div>`;
@@ -4005,8 +4011,21 @@ function realizedSheetBodyHtml(){
     ${rows || '<div class="panel-empty">선택한 기간에 매도 내역이 없어요.</div>'}
   `;
 }
-function openRealizedSheet(){
-  openSheet('실현손익', `<div id="realizedBody">${realizedSheetBodyHtml()}</div>`);
+function openRealizedSheet(accId){
+  realizedAcc = accId || null;
+  realizedOpenKeys = new Set();
+  let title = '실현손익', back = null;
+  if(realizedAcc){
+    const acc = DATA.accounts.find(a=>a.id===realizedAcc);
+    if(acc) title = acc.name + ' 실현손익';
+    back = ()=>openAccountSheet(realizedAcc);
+  }
+  openSheet(title, `<div id="realizedBody">${realizedSheetBodyHtml()}</div>`, null, back);
+}
+function toggleRealizedGroup(key){
+  if(realizedOpenKeys.has(key)) realizedOpenKeys.delete(key); else realizedOpenKeys.add(key);
+  const el = document.getElementById('realizedBody');
+  if(el) el.innerHTML = realizedSheetBodyHtml();
 }
 function setRealizedYear(y){
   realizedYear = y;
@@ -4232,7 +4251,7 @@ function openAccountSheet(accId){
   const trSumHtml = stocks.length ? `
     <div class="acc-tr-sum">
       <div class="r"><span>평가손익</span><span class="num ${plClass(sumPL)}">${fmtPL(sumPL)}${sumCost ? ' ('+fmtPercent(sumPL/sumCost*100)+')' : ''}</span></div>
-      <div class="r"><span>실현손익</span><span class="num ${plClass(sumReal)}">${fmtPL(sumReal)}</span></div>
+      <div class="r rz-link" onclick="openRealizedSheet('${acc.id}')"><span>실현손익</span><span class="num ${plClass(sumReal)}">${fmtPL(sumReal)}<span class="rz-chev">›</span></span></div>
       <div class="r"><span>누적배당</span><span class="num">${fmtPL(sumDiv)}</span></div>
       <div class="r total"><span>배당포함손익</span><span class="num ${plClass(sumTR)}">${fmtPL(sumTR)}</span></div>
     </div>` : '';
