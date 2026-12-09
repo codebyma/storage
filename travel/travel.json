@@ -6648,6 +6648,22 @@
           "pid": "ChIJ24a1mhVWYzURrjDjmHlrZ2U"
         },
         {
+          "id": 13,
+          "day": -2,
+          "type": "restaurant",
+          "title": "나랏님 이천쌀밥",
+          "time": "",
+          "map": "https://www.google.com/maps/search/?api=1&query=%EB%82%98%EB%9E%8F%EB%8B%98%20%EC%9D%B4%EC%B2%9C%EC%8C%80%EB%B0%A5&query_place_id=ChIJQYG2jTxWYzURL7UirwzCkV4",
+          "memo": "",
+          "ln": "",
+          "la": "",
+          "label": "식당",
+          "lat": 37.2999423,
+          "lng": 127.40850250000001,
+          "addr": "대한민국 경기도 이천시 경충대로 3052",
+          "pid": "ChIJQYG2jTxWYzURL7UirwzCkV4"
+        },
+        {
           "id": 10,
           "day": 0,
           "type": "hotel",
@@ -6677,7 +6693,7 @@
           "iid": 10
         }
       ],
-      "nid": 13,
+      "nid": 14,
       "ctr": {
         "lat": 37.1568623,
         "lng": 127.4569554
