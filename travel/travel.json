@@ -6728,6 +6728,22 @@
           "pid": "ChIJ8Qd6I9lXYzUR2Wn_Pl9zi5E"
         },
         {
+          "id": 18,
+          "day": -2,
+          "type": "shopping",
+          "title": "하나로마트 모가농협",
+          "time": "",
+          "map": "https://www.google.com/maps/search/?api=1&query=%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8%20%EB%AA%A8%EA%B0%80%EB%86%8D%ED%98%91&query_place_id=ChIJM7GumZKlZDURnXKUjETLqv4",
+          "memo": "",
+          "ln": "",
+          "la": "",
+          "label": "쇼핑",
+          "lat": 37.169145300000004,
+          "lng": 127.47920889999999,
+          "addr": "대한민국 이천시",
+          "pid": "ChIJM7GumZKlZDURnXKUjETLqv4"
+        },
+        {
           "id": 10,
           "day": 0,
           "type": "hotel",
@@ -6757,7 +6773,7 @@
           "iid": 10
         }
       ],
-      "nid": 18,
+      "nid": 19,
       "ctr": {
         "lat": 37.1568623,
         "lng": 127.4569554
