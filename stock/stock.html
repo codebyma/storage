@@ -1071,6 +1071,7 @@
   .text-link-btn.danger{color:var(--red);}
   .stock-stat-value.text-gold{color:var(--gold);}
   .metric.full-row{grid-column:1 / -1;}
+  .metric.full-row .value-sub{color:var(--text2);margin-top:6px;}
   .value-sub{font-size:var(--fs-caption);font-weight:400;margin-top:2px;}
   .suffix-text{font-weight:400;font-size:var(--fs-caption);}
   .hint-text{font-size:var(--fs-caption);color:var(--text2);padding:2px 0;}
@@ -1827,9 +1828,9 @@ function stockPLPercent(stock){
 function stockDividendTotal(stock){
   return recordsForStock(stock).reduce((s,r)=>s+(r.amount||0),0);
 }
-// 배당 포함 총손익 = 평가손익 + 누적 배당
+// 배당 포함 총손익 = 평가손익 + 실현손익 + 누적 배당
 function stockTotalReturn(stock){
-  return stockPL(stock) + stockDividendTotal(stock);
+  return stockPL(stock) + stockRealizedPL(stock) + stockDividendTotal(stock);
 }
 function stockTotalReturnPercent(stock){
   const cost = stockCostBasis(stock);
@@ -2124,6 +2125,9 @@ function renderSummary(){
   const plPct = cost ? (pl/cost)*100 : null;
   const monthDiv = currentMonthDividend(currentOwner);
   const yearDiv = yearDividend(currentOwner);
+  const realized = ownerRealizedPL(currentOwner);
+  const allDiv = recordsForOwner(currentOwner).reduce((a,r)=>a+r.total,0);
+  const grand = pl + realized + allDiv;
   el.innerHTML = `
     <div class="metric">
       <div class="label">총 평가금액</div>
@@ -2148,6 +2152,11 @@ function renderSummary(){
     <div class="metric">
       <div class="label">올해 누적 배당</div>
       <div class="value text-gold num">${fmtWon(yearDiv)}</div>
+    </div>
+    <div class="metric full-row">
+      <div class="label">총수익 (평가손익 + 실현손익 + 누적배당)</div>
+      <div class="value ${plClass(grand)} num">${fmtPL(grand)}</div>
+      <div class="value-sub">평가 ${fmtPL(pl)} · 실현 ${fmtPL(realized)} · 배당 ${fmtPL(allDiv)}</div>
     </div>
   `;
 }
@@ -3064,6 +3073,8 @@ function buildTargetSheetContent(key, sid){
   const y3 = item.value ? (divTTM/item.value)*100 : null;
   const keyPL = item.value - item.cost;
   const keyPLPct = item.cost ? (keyPL/item.cost)*100 : null;
+  const keyReal = keyRealizedPL(key);
+  const keyTR = keyPL + keyReal + divTotal;
 
   const bodyHtml = `
     <div class="stat-rows mb-24">
@@ -3073,11 +3084,11 @@ function buildTargetSheetContent(key, sid){
       </div>
       <div class="stat-row">
         <div class="stock-stat"><span class="stock-stat-label">투자원금</span><span class="stock-stat-value num">${fmtWon(item.cost)}</span></div>
-        <div class="stock-stat"><span class="stock-stat-label">배당포함</span><span class="stock-stat-value num ${plClass(keyPL+divTotal)}">${fmtPL(keyPL+divTotal)}${item.cost ? ' ('+fmtPercent((keyPL+divTotal)/item.cost*100)+')' : ''}</span></div>
+        <div class="stock-stat"><span class="stock-stat-label">실현손익</span><span class="stock-stat-value num ${plClass(keyReal)}">${fmtPL(keyReal)}</span></div>
       </div>
       <div class="stat-row">
         <div class="stock-stat"><span class="stock-stat-label">누적배당</span><span class="stock-stat-value num text-gold">${fmtWon(divTotal)}</span></div>
-        <div class="stock-stat"><span class="stock-stat-label">보유수량</span><span class="stock-stat-value num">${item.quantity.toLocaleString('ko-KR')}주</span></div>
+        <div class="stock-stat"><span class="stock-stat-label">배당포함</span><span class="stock-stat-value num ${plClass(keyTR)}">${fmtPL(keyTR)}</span></div>
       </div>
     </div>
     <div class="panel-title sub-title">보유현황</div>
@@ -3138,7 +3149,7 @@ function buildTargetSheetContent(key, sid){
       <button class="cta-btn" onclick="openGroupDividendForm('${keyEsc}','${sid}')">배당</button>
     </div>
   `;
-  return { title: item.name, bodyHtml };
+  return { title: `${item.name} (${item.quantity.toLocaleString('ko-KR')}주)`, bodyHtml };
 }
 
 // 종목 링크: 토스는 stockCatalog의 tossUrl, 네이버는 naverUrl(기존 dividendUrl도 인식)
@@ -3894,10 +3905,18 @@ function setPensionRate(ownerId, val){
 }
 
 // ===== 실현손익 (평균법: 매도 시점 평균매입단가 기준) =====
+function realizedSum(stockList){ return realizedTradesForStocks(stockList).reduce((a,t)=>a+t.pl,0); }
+function stockRealizedPL(stock){ return realizedSum([stock]); }
+function keyRealizedPL(key){ return realizedSum((DATA.stocks||[]).filter(st=>stockKey(st)===key)); }
+function ownerRealizedPL(ownerId){ return realizedSum(stocksForOwner(ownerId)); }
+
 let realizedYear = 'ALL';
 function realizedTrades(ownerId){
+  return realizedTradesForStocks(stocksForOwner(ownerId));
+}
+function realizedTradesForStocks(stockList){
   const out = [];
-  stocksForOwner(ownerId).forEach(stock=>{
+  stockList.forEach(stock=>{
     const cat = catalogFor(stock);
     const txns = [
       ...(stock.buys||[]).map(b=>({ date:b.date||'', quantity:b.quantity||0, amount:b.amount||0, type:'buy' })),
@@ -4193,7 +4212,7 @@ function openAccountSheet(accId){
     const pl = stockPL(st);
     const plPct = stockPLPercent(st);
     const weightPct = accSum > 0 ? (stockTotal(st) / accSum) * 100 : null;
-    const divAll = stockDividendTotal(st), tr = stockTotalReturn(st), trPct = stockTotalReturnPercent(st);
+    const divAll = stockDividendTotal(st), realAll = stockRealizedPL(st), tr = stockTotalReturn(st);
     const avgPrice = st.quantity ? Math.round(stockCostBasis(st) / st.quantity) : 0;
     return `
       <div class="acc-stock-row" onclick="openStockDetailSheet('${st.id}')">
@@ -4201,7 +4220,7 @@ function openAccountSheet(accId){
         <div class="acc-stock-right">
           <div class="num">${fmtWon(stockTotal(st))}</div>
           <div class="num acc-stock-pl ${plClass(pl)}">${fmtPL(pl)}${plPct!==null ? ' ('+fmtPercent(plPct)+')' : ''}</div>
-          ${divAll>0 ? `<div class="acc-stock-tr">배당포함 <span class="num ${plClass(tr)}">${fmtPL(tr)}${trPct!==null ? ' ('+fmtPercent(trPct)+')' : ''}</span></div>` : ''}
+          ${(divAll>0 || realAll!==0) ? `<div class="acc-stock-tr">배당포함 <span class="num ${plClass(tr)}">${fmtPL(tr)}</span></div>` : ''}
         </div>
         ${CHEVRON_SVG}
       </div>
@@ -4210,13 +4229,14 @@ function openAccountSheet(accId){
   const sumPL = stocks.reduce((a,st)=>a+stockPL(st),0);
   const sumDiv = stocks.reduce((a,st)=>a+stockDividendTotal(st),0);
   const sumCost = stocks.reduce((a,st)=>a+stockCostBasis(st),0);
-  const sumTR = sumPL + sumDiv;
-  const sumTRPct = sumCost ? (sumTR/sumCost)*100 : null;
+  const sumReal = realizedSum(stocks);
+  const sumTR = sumPL + sumDiv + sumReal;
   const trSumHtml = stocks.length ? `
     <div class="acc-tr-sum">
       <div class="r"><span>평가손익</span><span class="num ${plClass(sumPL)}">${fmtPL(sumPL)}${sumCost ? ' ('+fmtPercent(sumPL/sumCost*100)+')' : ''}</span></div>
+      <div class="r"><span>실현손익</span><span class="num ${plClass(sumReal)}">${fmtPL(sumReal)}</span></div>
       <div class="r"><span>누적배당</span><span class="num">${fmtPL(sumDiv)}</span></div>
-      <div class="r total"><span>배당포함손익</span><span class="num ${plClass(sumTR)}">${fmtPL(sumTR)}${sumTRPct!==null ? ' ('+fmtPercent(sumTRPct)+')' : ''}</span></div>
+      <div class="r total"><span>배당포함손익</span><span class="num ${plClass(sumTR)}">${fmtPL(sumTR)}</span></div>
     </div>` : '';
   openSheet(title, `
     ${trSumHtml}
@@ -4285,7 +4305,7 @@ function openStockDetailSheet(stockId){
   if(!stock) return;
   const cat = catalogFor(stock);
   // const title = cat.name + (cat.ticker ? ` (${cat.ticker})` : '');
-  const title = cat.name;
+  const title = `${cat.name} (${(stock.quantity||0).toLocaleString('ko-KR')}주)`;
   const accId = stock.accountId;
   openSheet(title, buildStockDetailHtml(stock), null, ()=>openAccountSheet(accId));
 }
@@ -4301,6 +4321,8 @@ function refreshStockDetailSheetIfOpen(stockId){
     const bodyEl = document.getElementById(bodyId);
     if(sheetEl.classList.contains('open') && bodyEl.querySelector(`#buyform_${stockId}`)){
       bodyEl.innerHTML = buildStockDetailHtml(stock);
+      const tEl = document.getElementById(sheetId==='bottomSheet' ? 'sheetTitle' : 'sheetTitle2');
+      if(tEl) tEl.textContent = `${catalogFor(stock).name} (${(stock.quantity||0).toLocaleString('ko-KR')}주)`;
     }
   });
 }
@@ -4337,7 +4359,7 @@ function buildStockDetailHtml(stock){
   const divMonthsStr = divMonths.length ? divMonths.join(', ') : '-';
   const divYield = stockYieldOnAvgPrice(stock);
   const divTTM = stockDividendTTM(stock);
-  const divAllS = stockDividendTotal(stock), trS = pl + divAllS, trSPct = cost ? (trS/cost)*100 : null;
+  const divAllS = stockDividendTotal(stock), realS = stockRealizedPL(stock), trS = pl + realS + divAllS;
   return `
     <div class="stat-rows mb-16">
       <div class="stat-row">
@@ -4346,7 +4368,7 @@ function buildStockDetailHtml(stock){
       </div>
       <div class="stat-row">
         <div class="stock-stat"><span class="stock-stat-label">투자원금</span><span class="stock-stat-value num">${fmtWon(cost)}</span></div>
-        <div class="stock-stat"><span class="stock-stat-label">배당포함</span><span class="stock-stat-value num ${plClass(trS)}">${fmtPL(trS)}${trSPct!==null ? ' ('+fmtPercent(trSPct)+')' : ''}</span></div>
+        <div class="stock-stat"><span class="stock-stat-label">실현손익</span><span class="stock-stat-value num ${plClass(realS)}">${fmtPL(realS)}</span></div>
       </div>
       <div class="stat-row">
         <div class="stock-stat"><span class="stock-stat-label">평균단가</span><span class="stock-stat-value num"><span class="won-sign">₩</span>${avgPrice.toLocaleString('ko-KR')}</span></div>
@@ -4354,7 +4376,7 @@ function buildStockDetailHtml(stock){
       </div>
       <div class="stat-row">
         <div class="stock-stat"><span class="stock-stat-label">누적배당</span><span class="stock-stat-value num text-gold">${fmtWon(divAllS)}</span></div>
-        <div class="stock-stat"><span class="stock-stat-label">보유수량</span><span class="stock-stat-value num">${(stock.quantity||0).toLocaleString('ko-KR')}주</span></div>
+        <div class="stock-stat"><span class="stock-stat-label">배당포함</span><span class="stock-stat-value num ${plClass(trS)}">${fmtPL(trS)}</span></div>
       </div>
       <div class="stat-row">
         <div class="stock-stat"><span class="stock-stat-label">배당월</span><span class="stock-stat-value">${divMonthsStr}</span></div>
