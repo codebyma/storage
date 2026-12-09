@@ -4212,15 +4212,13 @@ function openAccountSheet(accId){
     const pl = stockPL(st);
     const plPct = stockPLPercent(st);
     const weightPct = accSum > 0 ? (stockTotal(st) / accSum) * 100 : null;
-    const divAll = stockDividendTotal(st), realAll = stockRealizedPL(st), tr = stockTotalReturn(st);
-    const avgPrice = st.quantity ? Math.round(stockCostBasis(st) / st.quantity) : 0;
+        const avgPrice = st.quantity ? Math.round(stockCostBasis(st) / st.quantity) : 0;
     return `
       <div class="acc-stock-row" onclick="openStockDetailSheet('${st.id}')">
         <div class="acc-stock-name">${escapeHtml(cat.name)}${(!hideMeta && cat.ticker) ? '<span class="acc-stock-ticker">('+escapeHtml(cat.ticker)+')</span>' : ''}${hideMeta ? '' : stalePriceBadgeHtml(cat)}<div class="acc-stock-weight"><span class="num">${(st.quantity||0).toLocaleString('ko-KR')}</span>주 · 평균단가 ${fmtWon(avgPrice)} · 비중 <span class="num">${weightPct!==null ? weightPct.toFixed(1)+'%' : '-'}</span></div></div>
         <div class="acc-stock-right">
           <div class="num">${fmtWon(stockTotal(st))}</div>
           <div class="num acc-stock-pl ${plClass(pl)}">${fmtPL(pl)}${plPct!==null ? ' ('+fmtPercent(plPct)+')' : ''}</div>
-          ${(divAll>0 || realAll!==0) ? `<div class="acc-stock-tr">배당포함 <span class="num ${plClass(tr)}">${fmtPL(tr)}</span></div>` : ''}
         </div>
         ${CHEVRON_SVG}
       </div>
