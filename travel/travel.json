@@ -6712,6 +6712,22 @@
           "pid": "ChIJOW1OwdZXYzURV9Qi-eQvQR0"
         },
         {
+          "id": 17,
+          "day": -2,
+          "type": "cafe",
+          "title": "버니스하우스케이크샵",
+          "time": "",
+          "map": "https://www.google.com/maps/search/?api=1&query=%EC%A4%91%EB%A6%AC%EC%B2%9C%EB%A1%9C22%EB%B2%88%EA%B8%B8%209-4&query_place_id=ChIJ8Qd6I9lXYzUR2Wn_Pl9zi5E",
+          "memo": "",
+          "ln": "",
+          "la": "",
+          "label": "카페",
+          "lat": 37.2797978,
+          "lng": 127.44036819999998,
+          "addr": "대한민국 경기도 이천시 중리천로22번길 9-4",
+          "pid": "ChIJ8Qd6I9lXYzUR2Wn_Pl9zi5E"
+        },
+        {
           "id": 10,
           "day": 0,
           "type": "hotel",
@@ -6741,7 +6757,7 @@
           "iid": 10
         }
       ],
-      "nid": 17,
+      "nid": 18,
       "ctr": {
         "lat": 37.1568623,
         "lng": 127.4569554
