@@ -591,7 +591,7 @@
       "id": "stk_nvssojl",
       "accountId": "acc_1q4nsbn",
       "key": "360750",
-      "quantity": 56,
+      "quantity": 82,
       "buys": [
         {
           "id": "tx_3wjxhud",
@@ -606,6 +606,13 @@
           "quantity": 50,
           "price": 26015,
           "amount": 1300750
+        },
+        {
+          "id": "tx_moz84yq",
+          "date": "2026-12-09",
+          "quantity": 26,
+          "price": 23570,
+          "amount": 612820
         }
       ],
       "sells": []
@@ -700,7 +707,7 @@
       "id": "stk_sz31946",
       "accountId": "acc_1q4nsbn",
       "key": "0043B0",
-      "quantity": 24,
+      "quantity": 19,
       "buys": [
         {
           "id": "tx_5mvrfig",
@@ -710,7 +717,15 @@
           "amount": 2493120
         }
       ],
-      "sells": []
+      "sells": [
+        {
+          "id": "tx_dyp90x5",
+          "date": "2026-12-09",
+          "quantity": 5,
+          "price": 102105,
+          "amount": 510525
+        }
+      ]
     }
   ],
   "lastPriceUpdate": "2026-12-08 19:17 (KST)",
@@ -1652,14 +1667,14 @@
     {
       "date": "2026-12-09",
       "totals": {
-        "me": 28723230,
-        "ALL": 105000555,
-        "wife": 76277325
+        "me": 28829970,
+        "wife": 76277325,
+        "ALL": 105107295
       },
       "costs": {
-        "me": 23394223.0,
-        "ALL": 78993789.0,
-        "wife": 55599566.0
+        "me": 23487643,
+        "wife": 55599566,
+        "ALL": 79087209
       }
     }
   ],
