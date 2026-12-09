@@ -265,6 +265,21 @@
    "runMin": null,
    "hEnd": null,
    "memo": ""
+  },
+  "2026-12-10": {
+   "reading": 3441,
+   "temp": 4.4,
+   "min": 2.9,
+   "max": 5.5,
+   "heat": "",
+   "setT": null,
+   "roomT": null,
+   "hours": null,
+   "hStart": null,
+   "intervalMin": null,
+   "runMin": null,
+   "hEnd": null,
+   "memo": ""
   }
  },
  "fees": {
