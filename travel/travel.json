@@ -6744,22 +6744,6 @@
           "pid": "ChIJM7GumZKlZDURnXKUjETLqv4"
         },
         {
-          "id": 19,
-          "day": 0,
-          "type": "sight",
-          "title": "설봉공원",
-          "time": "",
-          "map": "https://www.google.com/maps/search/?api=1&query=%EC%84%A4%EB%B4%89%EA%B3%B5%EC%9B%90&query_place_id=ChIJ1TE2pCuoZDURlD5DaKkHgFk",
-          "memo": "",
-          "ln": "",
-          "la": "",
-          "label": "관광지",
-          "lat": 37.276606099999995,
-          "lng": 127.4266286,
-          "addr": "대한민국 경기도 이천시 관고동 418-2",
-          "pid": "ChIJ1TE2pCuoZDURlD5DaKkHgFk"
-        },
-        {
           "id": 10,
           "day": 0,
           "type": "hotel",
@@ -6774,6 +6758,22 @@
           "lng": 127.4569554,
           "addr": "대한민국 경기도 이천시 모가면 마국산로 269-3",
           "pid": "ChIJm4NHTQCvZDURUF0VxPY9gEE"
+        },
+        {
+          "id": 19,
+          "day": 1,
+          "type": "sight",
+          "title": "설봉공원",
+          "time": "",
+          "map": "https://www.google.com/maps/search/?api=1&query=%EC%84%A4%EB%B4%89%EA%B3%B5%EC%9B%90&query_place_id=ChIJ1TE2pCuoZDURlD5DaKkHgFk",
+          "memo": "",
+          "ln": "",
+          "la": "",
+          "label": "관광지",
+          "lat": 37.276606099999995,
+          "lng": 127.4266286,
+          "addr": "대한민국 경기도 이천시 관고동 418-2",
+          "pid": "ChIJ1TE2pCuoZDURlD5DaKkHgFk"
         }
       ],
       "exp": [
