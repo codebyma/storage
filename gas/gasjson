@@ -280,6 +280,21 @@
    "runMin": null,
    "hEnd": null,
    "memo": "불림 세탁"
+  },
+  "2026-12-11": {
+   "reading": 3441.6,
+   "temp": 3.5,
+   "min": 0.4,
+   "max": 6.6,
+   "heat": "",
+   "setT": null,
+   "roomT": null,
+   "hours": null,
+   "hStart": null,
+   "intervalMin": null,
+   "runMin": null,
+   "hEnd": null,
+   "memo": ""
   }
  },
  "fees": {
