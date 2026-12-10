@@ -6712,22 +6712,6 @@
           "pid": "ChIJOW1OwdZXYzURV9Qi-eQvQR0"
         },
         {
-          "id": 15,
-          "day": 0,
-          "type": "cafe",
-          "title": "라이스카페",
-          "time": "",
-          "map": "https://www.google.com/maps/search/?api=1&query=%EB%9D%BC%EC%9D%B4%EC%8A%A4%EC%B9%B4%ED%8E%98&query_place_id=ChIJ6TWQIROvZDURwMH5bdm2J_E",
-          "memo": "",
-          "ln": "",
-          "la": "",
-          "label": "카페",
-          "lat": 37.176062099999996,
-          "lng": 127.44557680000001,
-          "addr": "대한민국 경기도 이천시 모가면 어농리 산28-1번지 외 1호 필지 이천쌀식품명품종합센터",
-          "pid": "ChIJ6TWQIROvZDURwMH5bdm2J_E"
-        },
-        {
           "id": 17,
           "day": 0,
           "type": "cafe",
@@ -6742,6 +6726,22 @@
           "lng": 127.44036819999998,
           "addr": "대한민국 경기도 이천시 중리천로22번길 9-4",
           "pid": "ChIJ8Qd6I9lXYzUR2Wn_Pl9zi5E"
+        },
+        {
+          "id": 15,
+          "day": 0,
+          "type": "cafe",
+          "title": "라이스카페",
+          "time": "",
+          "map": "https://www.google.com/maps/search/?api=1&query=%EB%9D%BC%EC%9D%B4%EC%8A%A4%EC%B9%B4%ED%8E%98&query_place_id=ChIJ6TWQIROvZDURwMH5bdm2J_E",
+          "memo": "",
+          "ln": "",
+          "la": "",
+          "label": "카페",
+          "lat": 37.176062099999996,
+          "lng": 127.44557680000001,
+          "addr": "대한민국 경기도 이천시 모가면 어농리 산28-1번지 외 1호 필지 이천쌀식품명품종합센터",
+          "pid": "ChIJ6TWQIROvZDURwMH5bdm2J_E"
         },
         {
           "id": 18,
