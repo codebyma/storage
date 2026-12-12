@@ -316,15 +316,15 @@
    "temp": 2.1,
    "min": -0.4,
    "max": 4.8,
-   "heat": "난방 ON (지속)",
-   "setT": 24,
-   "roomT": 22,
-   "hours": 1.5,
-   "hStart": "12:00",
+   "heat": "",
+   "setT": null,
+   "roomT": null,
+   "hours": null,
+   "hStart": null,
    "intervalMin": null,
    "runMin": null,
-   "hEnd": "13:30",
-   "memo": "난방 13:30 3445.2"
+   "hEnd": null,
+   "memo": ""
   }
  },
  "fees": {
