@@ -301,15 +301,15 @@
    "temp": 0.8,
    "min": -2.8,
    "max": 4.6,
-   "heat": "",
-   "setT": null,
-   "roomT": null,
-   "hours": null,
-   "hStart": null,
+   "heat": "난방 ON (지속)",
+   "setT": 24,
+   "roomT": 22,
+   "hours": 1,
+   "hStart": "12:30",
    "intervalMin": null,
    "runMin": null,
-   "hEnd": null,
-   "memo": ""
+   "hEnd": "13:30",
+   "memo": "난방 13:30 3445.2"
   },
   "2026-12-13": {
    "reading": 0,
