@@ -392,10 +392,11 @@ const openD=new Set();let openDInit=false;
 const pStart=k=>{const d=new Date(k+'T00:00:00');return fmt(d.getDate()>=18?new Date(d.getFullYear(),d.getMonth(),18):new Date(d.getFullYear(),d.getMonth()-1,18))};
 function itemHtml(k,ks){
   const i=ks.indexOf(k),r=db.records[k];
-  let diff='<small>-</small>',gapTxt='';
-  if(i>0){
-    const p=ks[i-1],gap=Math.round((new Date(k)-new Date(p))/864e5);
-    const d=r2(r.reading-db.records[p].reading);
+  // 아침에 검침하므로, 이 날(k) 사용량은 다음 기록과의 차이로 계산해요
+  let diff='<small>내일 반영</small>',gapTxt='';
+  if(i<ks.length-1){
+    const n=ks[i+1],gap=Math.round((new Date(n)-new Date(k))/864e5);
+    const d=r2(db.records[n].reading-r.reading);
     diff=`<b class="${d>0?'up':'down'}">${d>0?'+':''}${d} ㎥</b>`;
     if(gap>1)gapTxt=`<span class="tag">${gap}일간</span>`;
   }
