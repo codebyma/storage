@@ -310,21 +310,6 @@
    "runMin": null,
    "hEnd": "13:30",
    "memo": "난방 13:30 3445.2"
-  },
-  "2026-12-13": {
-   "reading": 0,
-   "temp": 2.1,
-   "min": -0.4,
-   "max": 4.8,
-   "heat": "",
-   "setT": null,
-   "roomT": null,
-   "hours": null,
-   "hStart": null,
-   "intervalMin": null,
-   "runMin": null,
-   "hEnd": null,
-   "memo": ""
   }
  },
  "fees": {
