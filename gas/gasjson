@@ -304,11 +304,11 @@
    "heat": "난방 ON (지속)",
    "setT": 23,
    "roomT": 22,
-   "hours": null,
+   "hours": 1.5,
    "hStart": "12:00",
    "intervalMin": null,
    "runMin": null,
-   "hEnd": null,
+   "hEnd": "13:30",
    "memo": ""
   }
  },
