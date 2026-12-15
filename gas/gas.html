@@ -84,6 +84,9 @@ button.info{background:none;border:1.5px solid var(--sub);color:var(--sub);width
 .estf small{font-size:11px;color:var(--sub)}
 .estf i{width:1px;height:20px;background:var(--bd);margin:0 12px}
 details.cd>summary h2.th{flex:1}
+.chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chips button{background:var(--bg);color:var(--tx);border:1px solid var(--bd);padding:8px 12px;font-size:13px;font-weight:500;border-radius:999px}
+.chips button.on{border-color:var(--pri);color:var(--pri);font-weight:700}
 </style>
 </head>
 <body>
@@ -130,6 +133,11 @@ details.cd>summary h2.th{flex:1}
   </div>
   <label>메모</label>
   <input id="memo" placeholder="예: 저녁 6시~11시 거실만">
+  <div class="chips" id="memoChips">
+    <button type="button" data-t="식세기">식세기</button>
+    <button type="button" data-t="세탁기(일반)">세탁기(일반)</button>
+    <button type="button" data-t="세탁기(불림)">세탁기(불림)</button>
+  </div>
   <div class="row" style="margin-top:12px">
     <button id="save">저장</button>
     <button class="g" id="fetchT">기온 다시 불러오기</button>
@@ -226,7 +234,16 @@ function fillForm(){
   else{$('temp').value='';loadTemp();}
   syncHeat();
   updatePH();
+  paintChips();
 }
+function memoParts(){return $('memo').value.split(',').map(t=>t.trim()).filter(Boolean)}
+function paintChips(){const p=memoParts();document.querySelectorAll('#memoChips button').forEach(b=>b.classList.toggle('on',p.includes(b.dataset.t)))}
+document.querySelectorAll('#memoChips button').forEach(b=>{b.onclick=()=>{
+  const t=b.dataset.t;let p=memoParts();
+  p=p.includes(t)?p.filter(x=>x!==t):[...p,t];
+  $('memo').value=p.join(', ');formDirty=true;paintChips();
+}});
+$('memo').addEventListener('input',paintChips);
 function useT(){const v=$('heat').value;return !!v&&v!=='외출 모드'&&v!=='온수만 사용'}
 function paintSeg(){document.querySelectorAll('#heatSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===$('heat').value))}
 function syncHeat(){
