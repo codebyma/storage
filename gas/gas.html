@@ -83,22 +83,21 @@ button.info{background:none;border:1.5px solid var(--sub);color:var(--sub);width
 .estf div{flex:1;display:flex;align-items:baseline;gap:6px}
 .estf small{font-size:11px;color:var(--sub)}
 .estf i{width:1px;height:20px;background:var(--bd);margin:0 12px}
+details.cd>summary h2.th{flex:1}
 </style>
 </head>
 <body>
 <h1>가스 계량기 기록</h1>
 
-<div class="card">
-  <h2 class="th">청구 기간 (18일 ~ 17일) <button type="button" class="info" id="infoBtn" aria-label="계산 기준 안내">!</button><div class="tip" id="tip"></div></h2>
+<details class="card cd"><summary><h2 class="th">청구 기간 (18일 ~ 17일) <button type="button" class="info" id="infoBtn" aria-label="계산 기준 안내">!</button><div class="tip" id="tip"></div></h2></summary>
   <select id="period"></select>
   <div id="psum" style="margin-top:12px"></div>
   <div id="est"></div>
   <label style="margin-top:12px">청구 요금 (원)</label>
   <input type="number" id="fee" inputmode="numeric" placeholder="예: 52300">
-</div>
+</details>
 
-<div class="card">
-  <h2>오늘 기록</h2>
+<details class="card cd" open><summary><h2>오늘 기록</h2></summary>
   <div class="row">
     <div><label>날짜</label><input type="date" id="date"></div>
     <div><label>계량기 수치 (㎥)</label><input type="number" id="reading" step="0.01" inputmode="decimal" placeholder="예: 1234.56"></div>
@@ -136,7 +135,7 @@ button.info{background:none;border:1.5px solid var(--sub);color:var(--sub);width
     <button class="g" id="fetchT">기온 다시 불러오기</button>
   </div>
   <div id="msg"></div>
-</div>
+</details>
 
 <details class="card cd" open><summary><h2>일별 기록</h2></summary><div id="list"></div></details>
 
@@ -375,7 +374,8 @@ function renderEst(p,s){
   box.innerHTML=`<label style="margin-top:12px">예상 금액 (원)</label><div class="estf">${body}</div>`;
 }
 function setTip(t){$('tip').textContent=t}
-$('infoBtn').onclick=e=>{e.stopPropagation();$('tip').classList.toggle('on')};
+$('infoBtn').onclick=e=>{e.preventDefault();e.stopPropagation();$('tip').classList.toggle('on')};
+$('tip').onclick=e=>{e.preventDefault();e.stopPropagation()};
 document.addEventListener('click',e=>{if(!e.target.closest('#tip'))$('tip').classList.remove('on')});
 function calcUnit(use){
   const v=num($('fee').value);
@@ -423,7 +423,7 @@ function renderList(){
   }).join('');
   $('list').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{d.open?openD.add(d.dataset.p):openD.delete(d.dataset.p)}));
 }
-window.edit=k=>{$('date').value=k;fillForm();scrollTo({top:0,behavior:'smooth'})};
+window.edit=k=>{$('date').closest('details').open=true;$('date').value=k;fillForm();scrollTo({top:0,behavior:'smooth'})};
 window.del=k=>{if(confirm(k+' 기록을 삭제할까요?')){delete db.records[k];persist();render()}};
 
 function updatePH(){
@@ -473,7 +473,7 @@ function renderMonthly(){
   }).join('');
   box.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{d.open?openP.add(d.dataset.p):openP.delete(d.dataset.p)}));
 }
-window.selP=st=>{$('period').value=st;renderPeriod();$('period').scrollIntoView({behavior:'smooth',block:'center'})};
+window.selP=st=>{$('period').closest('details').open=true;$('period').value=st;renderPeriod();$('period').scrollIntoView({behavior:'smooth',block:'center'})};
 
 
 /* ----- 설정 ----- */
