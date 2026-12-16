@@ -407,6 +407,69 @@
       color: var(--text2)
     }
 
+
+    .sp {
+      margin-top: 8px;
+      padding: 6px 0 6px 10px;
+      border-left: 3px solid var(--pc)
+    }
+
+    .sp .spt {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px
+    }
+
+    .sp .spt b {
+      font-weight: 500;
+      white-space: nowrap
+    }
+
+    .sp .spt small {
+      font-size: 11.5px;
+      color: var(--text3);
+      font-weight: 400
+    }
+
+    .sp.none {
+      opacity: .6
+    }
+
+    .sp.none .spt b {
+      color: var(--text3);
+      font-weight: 400;
+      font-size: 12.5px
+    }
+
+    .sum-l {
+      font-size: 11.5px;
+      color: var(--text3);
+      font-weight: 400
+    }
+
+    .sit-head .sh-p {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-strong)
+    }
+
+    .sh-p > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px
+    }
+
+    .sh-p b {
+      font-weight: 600
+    }
+
     .stickywrap {
       position: sticky;
       top: env(safe-area-inset-top, 0px);
@@ -1791,7 +1854,7 @@
     function comb(sub) {
       const rs = peopleSel().map(p => ({ p, r: subTotals(p, sub) })).filter(x => x.r.total), multi = rs.length > 1; let total = 0; const parts = [];
       rs.forEach(({ p, r }) => { total += r.total; r.parts.forEach(x => parts.push({ n: x.n + (multi ? ' (' + p.name + ')' : ''), ins: x.n, v: x.v })); });
-      return { total, parts };
+      return { total, parts, by: rs.map(({ p, r }) => ({ p, total: r.total, parts: r.parts })) };
     }
     const DASH = [
       { l: '사망', m: [['', '질병 사망']], x: [['상해 사망', '상해 ']], go: '사망' },
@@ -1862,19 +1925,28 @@
       }
     ];
     function sitRow(x) {
-      return `<div class="sr"><div class="srt"><span>${esc(x.k)}</span><b class="num">${won(x.r.total)}${x.u ? `<small>${x.u}</small>` : ''}</b></div><div class="srp">${x.r.parts.map(p => `<span><i class="idot" style="--ic:${insColor(p.ins)}"></i>${esc(p.n)} ${won(p.v)}${x.u}</span>`).join('')}</div></div>`;
+      const multi = peopleSel().length > 1, u = x.u ? `<small>${x.u}</small>` : '';
+      const chips = parts => parts.map(p => `<span><i class="idot" style="--ic:${insColor(p.ins || p.n)}"></i>${esc(p.n)} ${won(p.v)}${x.u}</span>`).join('');
+      if (!multi) return `<div class="sr"><div class="srt"><span>${esc(x.k)}</span><b class="num">${won(x.r.total)}${u}</b></div><div class="srp">${x.r.parts.map(p => `<span><i class="idot" style="--ic:${insColor(p.ins)}"></i>${esc(p.n)} ${won(p.v)}${x.u}</span>`).join('')}</div></div>`;
+      const blocks = peopleSel().map(pp => {
+        const b = x.r.by.find(y => y.p.id === pp.id), c = col(pp);
+        return b ? `<div class="sp" style="--pc:${c}"><div class="spt"><span class="badge" style="color:${c}">${esc(pp.name)}</span><b class="num">${won(b.total)}${u}</b></div><div class="srp">${chips(b.parts)}</div></div>`
+          : `<div class="sp none" style="--pc:${c}"><div class="spt"><span class="badge" style="color:${c}">${esc(pp.name)}</span><b>보장 없음</b></div></div>`;
+      }).join('');
+      return `<div class="sr"><div class="srt"><span>${esc(x.k)}<small class="sum-l"> · 합계</small></span><b class="num">${won(x.r.total)}${u}</b></div>${blocks}</div>`;
     }
     function renderSit() {
       const sit = SITS.find(x => x.k === st.sit) || SITS[0];
       const btns = `<div class="sit-grid">${SITS.map(x => `<button type="button" class="sit-btn ${x.k === sit.k ? 'active' : ''}" data-sit="${esc(x.k)}">${esc(x.k)}</button>`).join('')}</div>`;
-      let sum = 0;
+      let sum = 0; const psum = {};
       const groups = sit.g.map(g => {
         const rows = g.s.map(k => ({ k, r: comb(k), u: subUnit(k) })).filter(x => x.r.total);
         if (!rows.length) return '';
-        if (g.sum) rows.forEach(x => { sum += x.r.total; });
+        if (g.sum) rows.forEach(x => { sum += x.r.total; x.r.by.forEach(b => { psum[b.p.id] = (psum[b.p.id] || 0) + b.total; }); });
         return `<div class="sg"><div class="sg-t">${esc(g.t)}</div>${g.note ? `<div class="sit-note">${esc(g.note)}</div>` : ''}${rows.map(sitRow).join('')}</div>`;
       }).join('');
-      const head = sum ? `<div class="sit-head"><div class="l">${esc(sit.h)}</div><div class="v num">${won(sum)}</div><div class="n">${esc(sit.hn || '')}${sit.hn ? ' ' : ''}단순 합산한 예상 금액이에요.</div></div>` : '';
+      const pb = peopleSel().length > 1 ? `<div class="sh-p">${peopleSel().map(pp => `<span><span class="badge" style="color:${col(pp)}">${esc(pp.name)}</span><b class="num">${won(psum[pp.id] || 0)}</b></span>`).join('')}</div>` : '';
+      const head = sum ? `<div class="sit-head"><div class="l">${esc(sit.h)}</div><div class="v num">${won(sum)}</div><div class="n">${esc(sit.hn || '')}${sit.hn ? ' ' : ''}단순 합산한 예상 금액이에요.</div>${pb}</div>` : '';
       return btns + `<div class="panel-title"><span>${esc(sit.k)}</span></div><div class="panel-caption">이 상황에서 받을 수 있는 보장을 보험사별로 모았어요. 실제 지급 여부와 금액은 약관, 진단 내용, 가입 후 경과 기간(감액 기간 등)에 따라 달라요.</div>${head}${groups || '<div class="empty">해당하는 보장이 없어요.</div>'}`;
     }
 
