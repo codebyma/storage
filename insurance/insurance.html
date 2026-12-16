@@ -1931,7 +1931,7 @@
       const blocks = peopleSel().map(pp => {
         const b = x.r.by.find(y => y.p.id === pp.id), c = col(pp);
         return b ? `<div class="sp" style="--pc:${c}"><div class="spt"><span class="badge" style="color:${c}">${esc(pp.name)}</span><b class="num">${won(b.total)}${u}</b></div><div class="srp">${chips(b.parts)}</div></div>`
-          : `<div class="sp none" style="--pc:${c}"><div class="spt"><span class="badge" style="color:${c}">${esc(pp.name)}</span><b>보장 없음</b></div></div>`;
+          : '';
       }).join('');
       return `<div class="sr"><div class="srt"><span>${esc(x.k)}<small class="sum-l"> · 합계</small></span><b class="num">${won(x.r.total)}${u}</b></div>${blocks}</div>`;
     }
