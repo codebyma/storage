@@ -41,7 +41,7 @@ button{padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:
 <body>
 <main>
 <h1>📱 성지 vs 자급제 비교</h1>
-<div class="card"><div id="g0"></div></div>
+<div class="card"><div class="f"><label>기종 선택<small>아이폰 18 Pro · 선택하면 출고가가 자동 입력돼요</small></label><span style="display:flex;gap:14px"><label style="flex:none;display:flex;align-items:center;gap:5px"><input type="checkbox" id="d256"> 256GB</label><label style="flex:none;display:flex;align-items:center;gap:5px"><input type="checkbox" id="d512"> 512GB</label></span></div><div id="g0"></div></div>
 <div id="out"></div><div id="spots"></div>
 <div class="card s"><h2>🏪 성지 (통신사 지원금)</h2><div class="f"><label for="s_name">성지 이름</label><input type="text" id="s_name" placeholder="예: 강남 A점" style="width:160px;text-align:left"></div><div id="gs"></div><p><button id="savespot">💾 이 성지 저장</button></p>
 <ul><li>통신사 <b>공통(공시)지원금</b>과 <b>선택약정 25%</b>는 둘 중 하나만 가능해요. 다만 선택약정이어도 매장 추가지원금·페이백은 받을 수 있어요(단통법 폐지 후).</li><li>선약 가입 후 6개월 이내 요금 하향 시 위약금이 생길 수 있으니 계약서를 확인하세요.</li><li>온가족 할인 적용 여부도 매장에서 확인하세요.</li></ul></div>
@@ -57,8 +57,8 @@ button{padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:
 </main>
 <script>
 var G0=[['n','비교 기간',24,'개월','이 기간 동안 총 부담액을 비교']];
-var GS=[['s_price','출고가',2290000,'원'],['s_sel','선택약정 25% 선택',0,'c','끄면 공통지원금 방식(선약 불가)'],['s_selm','선택약정 적용 개월',24,'개월'],['s_sub','기기값 지원금 합계',300000,'원','선약이면 매장 추가지원금만, 공통지원금이면 통신사+매장 합계'],['s_back','현금 페이백(받는 돈)',0,'원'],['s_inst','할부 개월',24,'개월'],['s_rate','할부 연이자율',5.9,'%'],['s_p1','1단계 요금제 월요금',89000,'원','가입 조건 고가 요금제'],['s_m1','1단계 의무 유지 개월',6,'개월'],['s_p2','변경 후 요금제 월요금',43000,'원'],['s_add','부가서비스 월요금',0,'원'],['s_addm','부가서비스 유지 개월',3,'개월'],['s_ins','단말보험 월요금',0,'원'],['s_once','개통비·유심비·기타(일회성)',0,'원'],['s_fam','온가족 30% 할인 적용',1,'c']];
-var GA=[['a_price','자급제 기기 가격',2290000,'원'],['a_disc','카드·쿠폰·포인트 할인',0,'원'],['a_inst','할부 개월(일시불=1)',12,'개월'],['a_rate','할부 연이자율(무이자=0)',0,'%'],['a_plan','요금제 월요금',43000,'원'],['a_sel','선택약정 25% 적용',1,'c'],['a_selm','선택약정 적용 개월',24,'개월'],['a_fam','온가족 30% 할인 적용',1,'c'],['a_add','부가서비스 월요금',0,'원'],['a_addm','부가서비스 유지 개월',0,'개월'],['a_ins','단말보험 월요금',0,'원'],['a_once','개통비·유심비·기타(일회성)',0,'원']];
+var GS=[['s_price','출고가',2290000,'원'],['s_sel','선택약정 25% 선택',0,'c','끄면 공통지원금 방식(선약 불가)'],['s_selm','선택약정 적용 개월',24,'개월'],['s_sub','기기값 지원금 합계',300000,'원','선약이면 매장 추가지원금만, 공통지원금이면 통신사+매장 합계'],['s_back','현금 페이백(받는 돈)',0,'원'],['s_inst','할부 개월',24,'개월'],['s_rate','할부 연이자율',5.9,'%'],['s_p1','1단계 요금제 월요금',89000,'원','가입 조건 고가 요금제'],['s_m1','1단계 의무 유지 개월',6,'개월'],['s_p2','변경 후 요금제 월요금',43000,'원'],['s_add','부가서비스 월요금',0,'원'],['s_addm','부가서비스 유지 개월',3,'개월'],['s_addq','부가서비스 모름(미확인)',0,'c','체크하면 부가서비스 비용을 0원으로 계산하고 안내를 표시해요'],['s_ins','단말보험 월요금',0,'원'],['s_once','개통비·유심비·기타(일회성)',0,'원'],['s_fam','온가족 30% 할인 적용',1,'c']];
+var GA=[['a_price','출고가',2290000,'원'],['a_sale','할인 판매가',0,'원','할인된 가격으로 팔 때 입력 (0이면 정가 적용)'],['a_disc','추가 할인(카드·쿠폰·포인트)',0,'원'],['a_plan','요금제 월요금',43000,'원'],['a_sel','선택약정 25% 적용',1,'c'],['a_selm','선택약정 적용 개월',24,'개월'],['a_fam','온가족 30% 할인 적용',1,'c'],['a_ins','단말보험 월요금',0,'원'],['a_once','개통비·유심비·기타(일회성)',0,'원']];
 var ALL=G0.concat(GS,GA),KEY='phonecmp3';
 function saved(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
 function draw(id,g,sv){document.getElementById(id).innerHTML=g.map(function(f){var v=sv[f[0]]!==undefined?sv[f[0]]:f[2];var c=f[3]==='c';return '<div class="f"><label for="'+f[0]+'">'+f[1]+(f[4]?'<small>'+f[4]+'</small>':'')+'</label>'+(c?'<input type="checkbox" id="'+f[0]+'"'+(v?' checked':'')+'>':'<input type="text" inputmode="decimal" id="'+f[0]+'" value="'+v+'"><span class="u">'+f[3]+'</span>')+'</div>'}).join('')}
@@ -67,18 +67,18 @@ function won(x){return Math.round(x).toLocaleString('ko-KR')+'원'}
 function inst(P,n,r){n=Math.round(n);if(n<=1||P<=0)return{mp:0,total:Math.max(P,0),int:0,n:1,lump:Math.max(P,0)};var i=r/1200,mp=i?P*i/(1-Math.pow(1+i,-n)):P/n;return{mp:mp,total:mp*n,int:mp*n-P,n:n,lump:0}}
 function calc(){
 var N=Math.max(1,Math.round(v('n'))),
-sp=Math.max(0,v('s_price')-v('s_sub')),ap=Math.max(0,v('a_price')-v('a_disc')),
-si=inst(sp,v('s_inst'),v('s_rate')),ai=inst(ap,v('a_inst'),v('a_rate'));
+sp=Math.max(0,v('s_price')-v('s_sub')),ap=Math.max(0,(v('a_sale')||v('a_price'))-v('a_disc')),
+si=inst(sp,v('s_inst'),v('s_rate')),ai=inst(ap,1,0);
 function sFee(t){return (t<=v('s_m1')?v('s_p1'):v('s_p2'))*(1-(v('s_sel')&&t<=v('s_selm')?0.25:0)-(v('s_fam')?0.3:0))}
 function aFee(t){return v('a_plan')*(1-(v('a_sel')&&t<=v('a_selm')?0.25:0)-(v('a_fam')?0.3:0))}
 var S={fee:0,add:0},A={fee:0,add:0},t;
-for(t=1;t<=N;t++){S.fee+=sFee(t);A.fee+=aFee(t);if(t<=v('s_addm'))S.add+=v('s_add');if(t<=v('a_addm'))A.add+=v('a_add')}
+for(t=1;t<=N;t++){S.fee+=sFee(t);A.fee+=aFee(t);if(!v('s_addq')&&t<=v('s_addm'))S.add+=v('s_add')}
 S.ins=v('s_ins')*N;A.ins=v('a_ins')*N;
 S.tot=si.total+S.fee+S.add+S.ins+v('s_once')-v('s_back');
 A.tot=ai.total+A.fee+A.add+A.ins+v('a_once');
 function mo(t,I,fee,add,addm,ins){return fee(t)+(t<=I.n&&I.n>1?I.mp:0)+(t<=addm?add:0)+ins}
-S.m1=mo(1,si,sFee,v('s_add'),v('s_addm'),v('s_ins'));S.mN=mo(N,si,sFee,v('s_add'),v('s_addm'),v('s_ins'));
-A.m1=mo(1,ai,aFee,v('a_add'),v('a_addm'),v('a_ins'));A.mN=mo(N,ai,aFee,v('a_add'),v('a_addm'),v('a_ins'));
+S.m1=mo(1,si,sFee,v('s_addq')?0:v('s_add'),v('s_addm'),v('s_ins'));S.mN=mo(N,si,sFee,v('s_addq')?0:v('s_add'),v('s_addm'),v('s_ins'));
+A.m1=mo(1,ai,aFee,0,0,v('a_ins'));A.mN=mo(N,ai,aFee,0,0,v('a_ins'));
 var d=S.tot-A.tot,w=d>0?'a':'s';
 function box(c,nm,X,I,P,once,back){return '<div class="box '+c+(w===c?' win':'')+'"><b>'+nm+(w===c?' ✅ 더 저렴':'')+'</b><div class="big">'+won(X.tot)+'</div><b>월 평균 '+won(X.tot/N)+'</b></div>'}
 var rows=function(X,I,P,once,back){return [['기기값(할부원금)',P],['할부이자',I.int],['요금 합계',X.fee],['부가서비스',X.add],['단말보험',X.ins],['일회성 비용',once],['현금 페이백',-back]]};
@@ -86,20 +86,24 @@ var rs=rows(S,si,sp,v('s_once'),v('s_back')),ra=rows(A,ai,ap,v('a_once'),0),tb='
 for(var k=0;k<rs.length;k++)tb+='<tr><td>'+rs[k][0]+'</td><td class="'+(rs[k][1]<0?'neg':'')+'">'+won(rs[k][1])+'</td><td class="'+(ra[k][1]<0?'neg':'')+'">'+won(ra[k][1])+'</td></tr>';
 tb+='<tr><td>1개월차 월 납부</td><td>'+won(S.m1)+'</td><td>'+won(A.m1)+'</td></tr><tr><td>'+N+'개월차 월 납부</td><td>'+won(S.mN)+'</td><td>'+won(A.mN)+'</td></tr>';
 if(si.lump||ai.lump)tb+='<tr><td>일시불 결제액</td><td>'+won(si.lump)+'</td><td>'+won(ai.lump)+'</td></tr>';
-document.getElementById('out').innerHTML='<div class="ban">'+(Math.abs(d)<1?'두 방식 비용이 같아요':(w==='a'?'자급제':'성지')+'가 '+N+'개월 기준 '+won(Math.abs(d))+' 더 저렴')+'</div><div class="res">'+box('s','성지',S)+box('a','자급제',A)+'</div><div class="card" style="margin-top:12px"><table><tr><th></th><th>성지</th><th>자급제</th></tr>'+tb+'</table><ul><li>총 부담액에는 비교기간 이후 남은 할부금도 포함돼요.</li><li>자급제 25%·30%는 기본요금 기준으로 계산했어요.</li></ul></div>';
+document.getElementById('out').innerHTML='<div class="ban">'+(Math.abs(d)<1?'두 방식 비용이 같아요':(w==='a'?'자급제':'성지')+'가 '+N+'개월 기준 '+won(Math.abs(d))+' 더 저렴')+'</div><div class="res">'+box('s','성지',S)+box('a','자급제',A)+'</div><div class="card" style="margin-top:12px"><table><tr><th></th><th>성지</th><th>자급제</th></tr>'+tb+'</table><ul>'+(v('s_addq')?'<li>⚠️ 성지 부가서비스를 모름으로 체크해 0원으로 계산했어요. 실제로는 비용이 더 나올 수 있어요.</li>':'')+'<li>총 부담액에는 비교기간 이후 남은 할부금도 포함돼요.</li><li>자급제 25%·30%는 기본요금 기준으로 계산했어요.</li></ul></div>';
 var o={};ALL.forEach(function(f){o[f[0]]=v(f[0])});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}LA=A.tot;LN=N;renderSpots();
 }
 var LA=0,LN=24,SK='phonecmp_spots';
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function spots(){try{return JSON.parse(localStorage.getItem(SK)||'[]')}catch(e){return []}}
 function putSpots(a){try{localStorage.setItem(SK,JSON.stringify(a))}catch(e){}}
-function sTot(o,N){var g=function(k){return +o[k]||0},P=Math.max(0,g('s_price')-g('s_sub')),I=inst(P,g('s_inst'),g('s_rate')),f=0,ad=0,t;for(t=1;t<=N;t++){f+=(t<=g('s_m1')?g('s_p1'):g('s_p2'))*(1-(g('s_sel')&&t<=g('s_selm')?0.25:0)-(g('s_fam')?0.3:0));if(t<=g('s_addm'))ad+=g('s_add')}return I.total+f+ad+g('s_ins')*N+g('s_once')-g('s_back')}
-function renderSpots(){var a=spots(),el=document.getElementById('spots');if(!a.length){el.innerHTML='';return}var N=LN,rows=a.map(function(s,i){return{i:i,n:s.name,t:sTot(s.vals,N)}}).sort(function(x,y){return x.t-y.t});el.innerHTML='<div class="card"><h2>📋 저장한 성지 비교 ('+N+'개월 기준)</h2><table><tr><th>성지</th><th>총 부담</th><th>자급제 대비</th></tr>'+rows.map(function(r,k){var d=r.t-LA;return '<tr><td>'+(k===0?'🥇 ':'')+esc(r.n)+'<br><button data-l="'+r.i+'">불러오기</button> <button data-d="'+r.i+'">삭제</button></td><td>'+won(r.t)+'<br><small>월 '+won(r.t/N)+'</small></td><td class="'+(d<0?'neg':'')+'">'+(d<0?'−':'+')+won(Math.abs(d))+'</td></tr>'}).join('')+'</table><ul><li>저장했던 성지 값으로 계산하고, 자급제는 현재 입력값 기준이에요.</li><li>같은 이름으로 저장하면 덮어써요. 숫자가 +면 자급제가 더 저렴해요.</li></ul></div>'}
+function sTot(o,N){var g=function(k){return +o[k]||0},P=Math.max(0,g('s_price')-g('s_sub')),I=inst(P,g('s_inst'),g('s_rate')),f=0,ad=0,t;for(t=1;t<=N;t++){f+=(t<=g('s_m1')?g('s_p1'):g('s_p2'))*(1-(g('s_sel')&&t<=g('s_selm')?0.25:0)-(g('s_fam')?0.3:0));if(!g('s_addq')&&t<=g('s_addm'))ad+=g('s_add')}return I.total+f+ad+g('s_ins')*N+g('s_once')-g('s_back')}
+function renderSpots(){var a=spots(),el=document.getElementById('spots');if(!a.length){el.innerHTML='';return}var N=LN,rows=a.map(function(s,i){return{i:i,q:s.vals.s_addq,n:s.name,t:sTot(s.vals,N)}}).sort(function(x,y){return x.t-y.t});el.innerHTML='<div class="card"><h2>📋 저장한 성지 비교 ('+N+'개월 기준)</h2><table><tr><th>성지</th><th>총 부담</th><th>자급제 대비</th></tr>'+rows.map(function(r,k){var d=r.t-LA;return '<tr><td>'+(k===0?'🥇 ':'')+esc(r.n)+(r.q?'<br><small>⚠️ 부가서비스 미확인 (0원으로 계산)</small>':'')+'<br><button data-l="'+r.i+'">불러오기</button> <button data-d="'+r.i+'">삭제</button></td><td>'+won(r.t)+'<br><small>월 '+won(r.t/N)+'</small></td><td class="'+(d<0?'neg':'')+'">'+(d<0?'−':'+')+won(Math.abs(d))+'</td></tr>'}).join('')+'</table><ul><li>저장했던 성지 값으로 계산하고, 자급제는 현재 입력값 기준이에요.</li><li>같은 이름으로 저장하면 덮어써요. 숫자가 +면 자급제가 더 저렴해요.</li></ul></div>'}
 document.getElementById('savespot').onclick=function(){var a=spots(),nm=document.getElementById('s_name').value.trim()||('성지 '+(a.length+1)),vals={};GS.forEach(function(f){vals[f[0]]=v(f[0])});var j=-1;a.forEach(function(s,i){if(s.name===nm)j=i});if(j>=0)a[j]={name:nm,vals:vals};else a.push({name:nm,vals:vals});putSpots(a);document.getElementById('s_name').value=nm;renderSpots();var b=this;b.textContent='✅ 저장됨';setTimeout(function(){b.textContent='💾 이 성지 저장'},1200)};
 document.addEventListener('click',function(e){var d=e.target.dataset||{},a=spots();if(d.d!==undefined){a.splice(+d.d,1);putSpots(a);renderSpots()}else if(d.l!==undefined){var s=a[+d.l];if(!s)return;document.getElementById('s_name').value=s.name;GS.forEach(function(f){var el=document.getElementById(f[0]),x=s.vals[f[0]];if(el.type==='checkbox')el.checked=!!x;else el.value=x===undefined?f[2]:x});calc();window.scrollTo({top:document.getElementById('gs').offsetTop-80,behavior:'smooth'})}});
 var sv=saved();draw('g0',G0,sv);draw('gs',GS,sv);draw('ga',GA,sv);
 document.addEventListener('focusin',function(e){var t=e.target;if(t.type==='text')setTimeout(function(){t.select()},0)});document.addEventListener('input',calc);document.addEventListener('change',calc);
-document.getElementById('rs').onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}draw('g0',G0,{});draw('gs',GS,{});draw('ga',GA,{});calc()};
+var DEV={d256:1990000,d512:2290000},DK='phonecmp_dev';
+function setDev(id){['d256','d512'].forEach(function(k){document.getElementById(k).checked=(k===id)});if(id){document.getElementById('s_price').value=DEV[id];document.getElementById('a_price').value=DEV[id]}}
+document.addEventListener('change',function(e){var id=e.target.id;if(DEV[id]!==undefined){var on=e.target.checked;setDev(on?id:'');try{localStorage.setItem(DK,on?id:'')}catch(x){}calc()}});
+var d0=null;try{d0=localStorage.getItem(DK)}catch(x){}if(d0===null)d0='d512';if(d0)document.getElementById(d0).checked=true;
+document.getElementById('rs').onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}draw('g0',G0,{});draw('gs',GS,{});draw('ga',GA,{});setDev('d512');calc()};
 calc();
 </script>
 </body>
