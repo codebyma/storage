@@ -84,10 +84,10 @@ A.tot=ai.total+A.fee+A.add+A.ins+v('a_once');
 function mo(t,I,fee,add,addm,ins){return fee(t)+(t<=I.n&&I.n>1?I.mp:0)+(t<=addm?add:0)+ins}
 S.m1=mo(1,si,sFee,v('s_addq')?0:v('s_add'),v('s_addm'),v('s_ins'));S.mN=mo(N,si,sFee,v('s_addq')?0:v('s_add'),v('s_addm'),v('s_ins'));
 A.m1=mo(1,ai,aFee,0,0,v('a_ins'));A.mN=mo(N,ai,aFee,0,0,v('a_ins'));
-var exS=ex(function(t){return t<=v('s_m1')?v('s_p1'):v('s_p2')},function(t){return (v('s_sel')&&t<=v('s_selm')?25:0)+(v('s_fam')?30:0)},N),exA=ex(function(){return v('a_plan')},function(t){return (v('a_sel')&&t<=v('a_selm')?25:0)+(v('a_fam')?30:0)},N);
+var M1=Math.min(N,Math.max(0,Math.round(v('s_m1'))));var exS=ex(function(t){return t<=v('s_m1')?v('s_p1'):v('s_p2')},function(t){return (v('s_sel')&&t<=v('s_selm')?25:0)+(v('s_fam')?30:0)},N),exA=ex(function(){return v('a_plan')},function(t){return (v('a_sel')&&t<=v('a_selm')?25:0)+(v('a_fam')?30:0)},N);
 var d=S.tot-A.tot,w=d>0?'a':'s';
 function box(c,nm,X,I,P,once,back){return '<div class="box '+c+(w===c?' win':'')+'"><b>'+nm+(w===c?' ✅ 더 저렴':'')+'</b><div class="big">'+won(X.tot)+'</div><b>월 평균 '+won(X.tot/N)+'</b></div>'}
-var rows=function(X,I,P,once,back){return [['기기값(할부원금)',P],['↳ 카드할인·요금차 반영 기기값(참고)',P-X.cd+X.adj],['↳ 요금 합계 차이(성지−자급제)',X.adj],['할부이자',I.int],['1단계 의무기간 요금',X.f1],['그 외 기간 요금',X.f2],['부가서비스',X.add],['단말보험',X.ins],['일회성 비용',once],['현금 페이백',-back],['제휴카드 할인',-X.cd],['제휴카드 연회비',X.cf]]};
+var rows=function(X,I,P,once,back){return [['기기값(할부원금)',P],['↳ 카드할인·요금차 반영 기기값(참고)',P-X.cd-X.adj],['↳ 요금 합계 차이(성지−자급제)',X.adj],['할부이자',I.int],['1단계 의무기간 요금('+M1+'개월)',X.f1],['그 외 기간 요금('+(N-M1)+'개월)',X.f2],['부가서비스',X.add],['단말보험',X.ins],['일회성 비용',once],['현금 페이백',-back],['제휴카드 할인',-X.cd],['제휴카드 연회비',X.cf]]};
 var rs=rows(S,si,sp,v('s_once'),v('s_back')),ra=rows(A,ai,ap,v('a_once'),0),tb='';
 for(var k=0;k<rs.length;k++)tb+='<tr><td>'+rs[k][0]+'</td><td class="'+(rs[k][1]<0?'neg':'')+'">'+won(rs[k][1])+'</td><td class="'+(ra[k][1]<0?'neg':'')+'">'+won(ra[k][1])+'</td></tr>';
 tb+='<tr><td>1개월차 월 납부</td><td>'+won(S.m1)+'</td><td>'+won(A.m1)+'</td></tr><tr><td>'+N+'개월차 월 납부</td><td>'+won(S.mN)+'</td><td>'+won(A.mN)+'</td></tr>';
