@@ -94,7 +94,7 @@ var rows=function(X,I,P,once,back){return [['기기값(할부원금)',P],['할�
 var rs=rows(S,si,sp,v('s_once'),v('s_back')),ra=rows(A,ai,ap,v('a_once'),0),tb='';
 for(var k=0;k<rs.length;k++)tb+='<tr><td>'+rs[k][0]+'</td><td class="'+(rs[k][1]<0?'neg':'')+'">'+won(rs[k][1])+'</td><td class="'+(ra[k][1]<0?'neg':'')+'">'+won(ra[k][1])+'</td></tr>';
 tb+='<tr><td>1개월차 월 납부</td><td>'+won(S.m1)+'</td><td>'+won(A.m1)+'</td></tr><tr><td>'+N+'개월차 월 납부</td><td>'+won(S.mN)+'</td><td>'+won(A.mN)+'</td></tr>';
-if(si.lump||ai.lump)tb+='<tr><td>일시불 결제액</td><td>'+won(si.lump)+'</td><td>'+won(ai.lump)+'</td></tr>';
+if(si.lump||ai.lump)tb+='<tr><td>일시불 결제액</td><td>'+won(si.lump)+'</td><td>'+won(ai.lump)+'</td></tr>';tb+='<tr><td>일시불·할부원금 + 요금 합계('+N+'개월)</td><td>'+won(sp+S.fee)+'</td><td>'+won(ap+A.fee)+'</td></tr>';
 document.getElementById('out').innerHTML='<div class="ban">'+(Math.abs(d)<1?'두 방식 비용이 같아요':(w==='a'?'자급제':'성지')+'가 '+N+'개월 기준 '+won(Math.abs(d))+' 더 저렴')+'</div><div class="res">'+box('s','성지',S)+box('a','자급제',A)+'</div><div class="card" style="margin-top:12px"><table><tr><th></th><th>성지</th><th>자급제</th></tr>'+tb+'</table>'+WF+'<div class="ex"><b>🧮 요금 합계 계산법</b> (구간별 월요금 × 개월 수)<br><span class="t">성지</span><br>'+exS+'<br><span class="t">자급제</span><br>'+exA+'</div><ul>'+(v('s_addq')?'<li>⚠️ 성지 부가서비스를 모름으로 체크해 0원으로 계산했어요. 실제로는 비용이 더 나올 수 있어요.</li>':'')+(v('s_sel')&&v('s_sub1')>0?'<li>ℹ️ 선택약정을 선택해서 공통지원금은 빼고 계산했어요.</li>':'')+(v('s_card')&&v('s_cuse')<v('s_cperf')?'<li>⚠️ 제휴카드 전월 실적 조건에 못 미쳐 카드 할인은 0원으로 계산했어요.</li>':'')+'<li>총 부담액에는 비교기간 이후 남은 할부금도 포함돼요.</li><li>자급제 25%·30%는 기본요금 기준으로 계산했어요.</li></ul></div>';
 var o={};ALL.forEach(function(f){o[f[0]]=v(f[0])});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}LA=A.tot;LN=N;renderSpots();
 }
