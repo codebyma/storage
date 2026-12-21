@@ -424,11 +424,11 @@
    "heat": "난방 ON (지속)",
    "setT": 23,
    "roomT": 22,
-   "hours": 1,
+   "hours": 1.5,
    "hStart": "15:00",
    "intervalMin": null,
    "runMin": null,
-   "hEnd": "16:00",
+   "hEnd": "16:30",
    "memo": ""
   },
   "2026-12-21": {
