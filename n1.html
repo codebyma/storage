@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 집 n분의 1 계산기</title>
+<meta name="claude:search" content="음식값을 집별로 나누는 n분의 1(더치페이) 계산기. 어른·아이 비율, 1인분 가격 식당, 결과 복사를 지원하고 결과를 무채색의 간결한 카드로 보여준다.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--field:#f2f2f2;--ink:#333;--accent:#666;--sub:#6b6b6b;--line:#e4e4e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans KR',sans-serif}
+main{max-width:480px;margin:auto;padding:12px}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:.95rem;font-weight:600;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+button,input{font:inherit;color:var(--ink);border:1px solid transparent;border-radius:10px;background:var(--field);min-width:0;padding:10px 12px}
+button{cursor:pointer;font-weight:500}
+button[aria-pressed=true],.main{background:#e4e4e4;border-color:#c6c6c6;font-weight:700}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+input{width:100%;font-size:16px;margin-top:4px}
+input[inputmode]{text-align:right;font-variant-numeric:tabular-nums}
+label{display:block;font-size:.8rem;color:var(--sub)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--field);padding:4px;border-radius:14px;margin-bottom:8px}
+.tabs button{padding:5px}
+.tabs small{font-weight:400;font-size:.75rem;opacity:.7}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+.fam{display:grid;grid-template-columns:2.8em 1fr 1fr;align-items:center;gap:6px 10px;margin-top:6px}
+.fam:first-child{margin:0}
+.fam label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.fam input{margin:0;padding:4px 10px}
+.note{font-size:.8rem;color:var(--sub);margin:4px 0 0}
+#out{background:#f0f0f0;color:var(--ink);border:1px solid #dcdcdc;border-radius:16px;padding:12px 14px;margin-top:8px;--line:#d8d8d8}
+#out h2{font-size:1.1rem}
+#out p{margin:0}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:7px 0}
+.line:last-child{padding-bottom:0}
+.amt{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1>우리 집 n분의 1</h1>
+<div class="tabs">
+<button data-mode="all">전체 나누기<br><small>각자 먹은 양 모를 때</small></button>
+<button data-mode="unit">1인분 식당<br><small>정해진 가격 + 나머지</small></button>
+</div>
+<div id="form"></div>
+<div id="out" aria-live="polite"></div>
+<div class="row"><button id="copy" class="main">결과 복사</button><button id="reset">처음 값으로</button></div>
+</main>
+<script>
+const KEY='dutch-v1';
+const fresh=()=>({mode:'all',wa:1,wk:0.8,total:'',pa:'',pk:'',how:'total',extra:'',disc:'',
+fam:[['첫째',1,2],['둘째',2,2],['셋째',2,0]].map(([n,a,k])=>({n,a,k,pa:'',pk:''}))});
+let s=fresh();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.fam){s=v;if(s.fam.length!==3){s.fam=fresh().fam}s.fam.forEach((f,i)=>f.n=['첫째','둘째','셋째'][i])}}catch(e){}
+const $=q=>document.querySelector(q),num=v=>Math.max(0,parseFloat(String(v).replace(/,/g,''))||0);
+const won=v=>Math.round(v).toLocaleString('ko-KR')+'원';
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let text='';
+
+function field(label,key,i,ph,money=true){
+ const o=i==null?s:s.fam[i];
+ const v=money&&o[key]!==''?num(o[key]).toLocaleString('ko-KR'):o[key];
+ return `<label>${label}<input data-k="${key}" ${i==null?'':`data-i="${i}"`} ${money?'data-money inputmode="numeric"':'inputmode="decimal"'} value="${esc(v)}" placeholder="${ph||'0'}"></label>`;
+}
+function form(){
+ const unit=s.mode==='unit';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===s.mode));
+ let h='<section>';
+ if(!unit)h+=field('결제한 총액','total');
+ else{
+  h+=`<div class="row">${field('어른 1인분 가격','pa')}${field('아이 1인분 가격','pk')}</div>
+  <div class="row"><button data-how="total" aria-pressed="${s.how==='total'}">결제 총액으로</button><button data-how="direct" aria-pressed="${s.how==='direct'}">그 외 금액으로</button></div>`;
+  h+=s.how==='total'?field('결제한 총액','total')+'<p class="note">총액에서 1인분 값을 뺀 나머지를 비율로 나눠요. 총액이 더 적으면 할인으로 봐요.</p>'
+  :field('그 외 금액(공용 메뉴·음료)','extra');
+ }
+ h+=`</section><section><div class="fam"><b>비율</b>${field('어른','wa',null,'1',false)}${field('아이','wk',null,'0.8',false)}</div>`;
+ s.fam.forEach((f,i)=>{
+  h+=`<div class="fam"><b>${['첫째','둘째','셋째'][i]}</b>${field('어른','a',i,'0',false)}${field('아이','k',i,'0',false)}
+  ${unit?`<span></span>${field('가격','pa',i,'기본')}${field('가격','pk',i,'기본')}`:''}</div>`;
+ });
+ h+='</section>';
+ $('#form').innerHTML=h;calc();
+}
+function calc(){
+ try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+ const unit=s.mode==='unit',wa=num(s.wa),wk=num(s.wk);
+ const w=s.fam.map(f=>num(f.a)*wa+num(f.k)*wk),W=w.reduce((a,b)=>a+b,0);
+ const price=(f,k)=>num(f[k]!==''?f[k]:s[k]);
+ const fixed=s.fam.map(f=>unit?num(f.a)*price(f,'pa')+num(f.k)*price(f,'pk'):0);
+ const sum=a=>a.reduce((x,y)=>x+y,0),F=sum(fixed);
+ let other,total;
+ if(unit&&s.how==='direct'){other=num(s.extra);total=F+other}
+ else{total=num(s.total);other=total-F}
+ const fail=m=>{text='';$('#out').innerHTML=`<p class="${m[1]?'warn':''}">${m[0]}</p>`};
+ if(!(unit&&s.how==='direct')&&!total)return fail(['결제한 총액을 넣으면 여기에 계산돼요.']);
+ if(total<=0)return fail(['가격이나 금액을 넣으면 여기에 계산돼요.']);
+ if(!W)return fail(['인원수와 비율을 확인해 주세요.',1]);
+ const share=s.fam.map((f,i)=>fixed[i]+(other>=0?other*w[i]/W:other*fixed[i]/F));
+ const pay=share.map(x=>Math.floor(x)),left=Math.round(total)-sum(pay);
+ share.map((x,i)=>[x-pay[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>pay[i]++);
+ const rows=s.fam.map((f,i)=>{
+  const parts=[];
+  if(unit)parts.push('1인분 '+won(fixed[i]));
+  if(other)parts.push((other>0?'나눈 몫 ':'할인 ')+won(share[i]-fixed[i]));
+  return{n:f.n,amt:pay[i],d:`어른 ${num(f.a)}, 아이 ${num(f.k)}${parts.length?' / '+parts.join(', '):''}`};
+ });
+ $('#out').innerHTML=`<h2>총 ${won(total)}</h2>`+rows.map(r=>`<div class="line"><div><b>${esc(r.n)}</b><div class="note">${r.d}</div></div><div class="amt">${won(r.amt)}</div></div>`).join('');
+ text=`총 ${won(total)}\n`+rows.map(r=>`${r.n}: ${won(r.amt)}`).join('\n');
+}
+function input(e){
+ const t=e.target,k=t.dataset.k;if(!k)return;
+ const o=t.dataset.i==null?s:s.fam[t.dataset.i];
+ if(t.dataset.money!=null){const d=t.value.replace(/\D/g,'');t.value=d?Number(d).toLocaleString('ko-KR'):'';o[k]=d}
+ else o[k]=t.value;
+ calc();
+}
+$('#form').addEventListener('input',input);
+$('#form').addEventListener('focusin',e=>{
+ const t=e.target;if(t.tagName!=='INPUT')return;
+ setTimeout(()=>{if(document.activeElement===t)t.setSelectionRange(0,t.value.length)},50);
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.mode)s.mode=d.mode;
+ else if(d.how)s.how=d.how;
+ else if(b.id==='reset')s=fresh();
+ else if(b.id==='copy'){
+  if(!text)return;
+  const done=m=>{b.textContent=m;setTimeout(()=>b.textContent='결과 복사',1500)};
+  try{navigator.clipboard.writeText(text).then(()=>done('복사했어요'),()=>done('복사가 안 돼요'))}catch(x){done('복사가 안 돼요')}
+  return;
+ }else return;
+ form();
+});
+form();
+</script>
+</body>
+</html>
