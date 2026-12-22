@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쌍바닥 찾는 법</title>
+<meta name="claude:search" content="주식의 쌍바닥(W 패턴, double bottom)을 찾는 방법을 정리한 한 페이지 안내서. 주가 바닥 찾기 공식도 함께 담았고, 예시 차트와 매수 시점, 손절 기준을 보여준다.">
+<style>
+:root{--bg:#fff;--s1:#f5f6f8;--s2:#eef0f3;--line:#e6e8ec;--ink:#191f28;--sub:#556070;--go:#0f7a50;--mint:#e6f7f0;--up:#c33a2f;--down:#2f6fb0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0f1115;--s1:#171a20;--s2:#1e232b;--line:#2a3038;--ink:#edf0f3;--sub:#aab3c0;--go:#4ade9a;--mint:#1f3a2c;--up:#e2635a;--down:#5b9bd5;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:12.8px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:640px;margin:auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:21px;letter-spacing:-.5px;margin:0}
+button{font:inherit;color:var(--sub);cursor:pointer;border:1px solid var(--line);background:var(--s1);border-radius:10px;padding:8px 10px;font-weight:500}
+button:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.ftabs{display:flex;gap:16px;overflow-x:auto;margin:12px 0;border-bottom:1px solid var(--line)}
+.ftabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 2px;font-size:14px}
+.ftabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--go);font-weight:700}
+.tabs{display:flex;gap:8px;margin:16px 0 12px}.tabs button{flex:1}
+.tabs button[aria-pressed="true"]{background:var(--mint);border-color:var(--go);color:var(--go)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card span{display:block;color:var(--sub);font-size:11px}
+.card b{display:block;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;margin-bottom:8px}
+.row b{font-weight:600;font-size:13px;white-space:nowrap}.row strong{grid-column:2;grid-row:1/span 2;font-size:15px;color:var(--go)}
+svg{width:100%;display:block}svg text{fill:var(--sub);font-size:11.6px}
+section .row span{font-size:13px}section .row b{font-size:15px}section .row strong{font-size:17px}section p{font-size:14.8px}
+.dash{stroke-width:1.5;stroke-dasharray:6 4}
+h2{font-size:13px;color:var(--go);margin:18px 0 8px}
+small{display:block;color:var(--sub);margin-top:24px}
+.row span:last-child{text-align:right}
+</style>
+</head>
+<body>
+<main>
+<header><h1>차트 공식</h1><button id="th" aria-label="어두운 화면 전환">◐</button></header>
+<nav class="ftabs" aria-label="공식 선택"><button aria-pressed="true">바닥 찾기</button><button aria-pressed="false">쌍바닥</button><button aria-pressed="false">공식 3</button></nav>
+<div class="page">
+<div class="card">
+<svg viewBox="0 0 380 300" role="img" aria-label="가상 차트. 긴 하락 뒤 지지선에서 저점이 높아지고, 거래량이 터졌다가 마른 후 다시 늘며 60일선을 돌파한다">
+<line class="dash" x1="20" y1="180" x2="360" y2="180" style="stroke:var(--go)"/><text x="20" y="196">지지선</text>
+<polyline fill="none" stroke-width="2" style="stroke:var(--sub)" points="20,30 70,60 120,100 170,135 220,152 270,155 320,148 360,138"/><text x="360" y="126" text-anchor="end">60일선</text>
+<polyline fill="none" stroke-width="2.5" style="stroke:var(--ink)" points="20,40 45,75 60,66 90,125 105,118 130,180 155,140 180,165 200,152 225,170 250,145 270,156 300,120 320,132 360,85"/>
+<circle cx="130" cy="180" r="4" style="fill:var(--down)"/><text x="130" y="212" text-anchor="middle">① 지지선 도착</text>
+<circle cx="225" cy="170" r="4" style="fill:var(--down)"/><text x="235" y="197">② 높아진 저점</text>
+<circle cx="279" cy="148" r="5" style="fill:var(--up)"/><text x="300" y="100" text-anchor="end">④ 60일선 돌파</text>
+<text x="20" y="232">③ 거래량</text>
+<path fill="none" stroke-width="12" style="stroke:var(--line)" d="M60 285v-18M90 285v-24M155 285v-16M180 285v-12M200 285v-10M225 285v-11M250 285v-14"/>
+<path fill="none" stroke-width="12" style="stroke:var(--down)" d="M130 285v-50"/>
+<path fill="none" stroke-width="12" style="stroke:var(--up)" d="M280 285v-30M300 285v-36M340 285v-42"/>
+</svg>
+</div>
+<div class="tabs"><button aria-pressed="true">찾는 순서</button><button aria-pressed="false">피할 것</button></div>
+<section><div class="card row"><b>① 위치</b><span>주봉·월봉에서 크게 하락한 뒤 과거 지지선 근처</span></div><div class="card row"><b>② 하락 멈춤</b><span>1~3개월 이상 저점이 더 낮아지지 않음, 쌍바닥</span></div><div class="card row"><b>③ 거래량</b><span>폭락 때 터지고, 바닥에서 마르고, 오를 때 증가</span></div><div class="card row"><b>④ 이동평균선</b><span>60일선이 평평해지고 주가가 그 위로, 20일선 골든크로스</span></div><div class="card row"><b>⑤ 다이버전스</b><span>주가 저점은 낮아져도 RSI·MACD 저점은 높아짐</span></div><p>2개 이상 맞으면 후보예요. W 모양이 보이면 쌍바닥 탭에서 매수 가격과 손절선을 정하고, 아니면 더 지켜보세요.</p></section>
+<section hidden><div class="card row"><b>하락 추세</b><span>이동평균선이 모두 아래를 향하면 싸 보여도 대기</span></div><div class="card row"><b>나쁜 재무</b><span>적자 지속, 자본잠식, 반복 유상증자, 관리종목</span></div><div class="card row"><b>레버리지(TQQQ)</b><span>QQQ 차트로 판단, 손절폭이 크니 금액 줄이기</span></div></section>
+<small>예시 차트는 가상 데이터예요. 참고용이며 투자 권유가 아니에요.</small>
+</div>
+<div class="page" hidden>
+<div class="grid">
+<div class="card"><span>넥라인 (돌파 기준)</span><b>100</b></div>
+<div class="card"><span>목표가</span><b style="color:var(--go)">120</b></div>
+<div class="card"><span>저점1 / 저점2</span><b>80 / 82.5</b></div>
+<div class="card"><span>손절선</span><b style="color:var(--down)">79</b></div>
+</div>
+<div class="card">
+<svg viewBox="0 0 380 440" role="img" aria-label="두 번의 저점 뒤 넥라인을 돌파하는 가상 차트, 거래량과 RSI 포함">
+<line class="dash" x1="150" y1="50" x2="360" y2="50" style="stroke:var(--go)"/><text x="180" y="42">목표가 120</text>
+<line class="dash" x1="80" y1="130" x2="360" y2="130" style="stroke:var(--sub)"/><text x="160" y="122">② 넥라인 100</text>
+<line class="dash" x1="180" y1="222" x2="360" y2="222" style="stroke:var(--down)"/><text x="360" y="238" text-anchor="end">손절 79</text>
+<polyline fill="none" stroke-width="2.5" style="stroke:var(--ink)" points="20,42 40,80 52,70 75,135 88,122 110,210 140,158 165,130 190,168 220,200 245,164 275,130 290,98 305,126 330,78 350,50"/>
+<text x="50" y="52">① 긴 하락</text>
+<circle cx="110" cy="210" r="4" style="fill:var(--down)"/><text x="102" y="230" text-anchor="middle">저점1 80</text>
+<circle cx="220" cy="200" r="4" style="fill:var(--down)"/><text x="232" y="206">③ 저점2 82.5</text>
+<circle cx="275" cy="130" r="6" style="fill:var(--up)"/><text x="266" y="104" text-anchor="end">돌파 매수</text>
+<path d="M110 240v12M110 246H220M220 240v12" fill="none" style="stroke:var(--sub)"/><text x="165" y="266" text-anchor="middle">④ 몇 주 간격</text>
+<text x="20" y="288">⑤ 거래량</text>
+<path fill="none" stroke-width="12" style="stroke:var(--line)" d="M76 335v-23M96 335v-28M110 335v-42M140 335v-20M165 335v-22M190 335v-16M220 335v-18M250 335v-22M300 335v-28"/>
+<path stroke-width="12" style="stroke:var(--up)" d="M275 335v-52"/>
+<text x="20" y="360">⑥ RSI</text>
+<polyline fill="none" stroke-width="2" style="stroke:var(--go)" points="20,370 50,380 75,395 88,389 110,420 140,380 165,368 190,389 220,402 245,380 275,360 290,350 305,367 330,353 350,347"/>
+<path class="dash" d="M110 420L220 402" style="stroke:var(--up)"/><text x="232" y="422">상승 다이버전스</text>
+</svg>
+</div>
+<div class="tabs"><button aria-pressed="true">찾는 순서</button><button aria-pressed="false">언제 살까</button><button aria-pressed="false">지수 적용</button></div>
+<section><div class="card row"><b>① 충분한 하락</b><span>횡보 중의 W자는 신뢰도가 낮아요</span></div><div class="card row"><b>② 넥라인 긋기</b><span>첫 저점 후 반등 고점에 수평선</span></div><div class="card row"><b>③ 두 번째 저점</b><span>첫 저점의 ±3~5% 안, 살짝 높으면 더 좋음</span></div><div class="card row"><b>④ 간격</b><span>두 저점은 보통 몇 주 이상</span></div><div class="card row"><b>⑤ 거래량</b><span>저점2에서 줄고 돌파 때 증가</span></div><div class="card row"><b>⑥ RSI</b><span>저점2에서 더 높으면 보조 근거</span></div></section>
+<section hidden><div class="card row"><b>저점2 반등 83~85</b><span>싸지만 실패 위험 큼</span><strong>30%</strong></div><div class="card row"><b>넥라인 돌파 101~103</b><span>거래량이 늘며 종가로 돌파, 가장 표준적</span><strong>40%</strong></div><div class="card row"><b>되돌림 100 부근</b><span>안정적이나 안 올 수 있음</span><strong>30%</strong></div><p>목표가는 넥라인 + (넥라인 − 저점1)이에요. 손절선은 저점 아래에 미리 정하고, 급등했다면 따라 사지 않는 편이 나아요. 직전 저점을 종가로 깨면 손절하고 물타기는 하지 않아요. 손절해도 전체 투자금의 1~2%만 잃을 금액으로 사요.</p></section>
+<section hidden><div class="card row"><b>거래량</b><span>QQQ(나스닥100), SPY(S&amp;P500)로 확인</span></div><div class="card row"><b>저점 차이</b><span>±3% 안팎으로 좁게</span></div><div class="card row"><b>차트 주기</b><span>일봉으로 찾고 주봉으로 큰 흐름 확인</span></div><div class="card row"><b>이벤트</b><span>금리 결정·물가 발표 때 쉽게 깨짐</span></div><div class="card row"><b>레버리지(TQQQ)</b><span>QQQ 차트로 판단하고 금액 줄이기</span></div></section>
+</div>
+<div class="page" hidden><div class="card">준비 중이에요.</div></div>
+</main>
+<script>
+document.querySelectorAll('.page').forEach(p=>{const b=[...p.querySelectorAll('.tabs button')],s=p.querySelectorAll('section');
+b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>{y.setAttribute('aria-pressed',i===j);s[j].hidden=i!==j})})});
+const f=[...document.querySelectorAll('.ftabs button')],g=document.querySelectorAll('.page');
+f.forEach((x,i)=>x.onclick=()=>{f.forEach((y,j)=>{y.setAttribute('aria-pressed',i===j);g[j].hidden=i!==j})});
+document.getElementById('th').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+</script>
+</body>
+</html>
