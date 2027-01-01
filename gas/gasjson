@@ -580,6 +580,21 @@
    "runMin": null,
    "hEnd": null,
    "memo": ""
+  },
+  "2027-01-01": {
+   "reading": 3473.1,
+   "temp": -8.4,
+   "min": -11.9,
+   "max": -5.8,
+   "heat": "",
+   "setT": null,
+   "roomT": null,
+   "hours": null,
+   "hStart": null,
+   "intervalMin": null,
+   "runMin": null,
+   "hEnd": null,
+   "memo": ""
   }
  },
  "fees": {
